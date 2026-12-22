@@ -390,7 +390,7 @@
         Buka 07.00–17.00 WIB · Rejosari Kidul, Kalibeji, Tuntang, Kab. Semarang
       </span>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-        Gowes santai, nikmati suasana Rawa Pening.
+        Gowes seru, nikmati suasana Rawa Pening.
       </h1>
       <p class="mt-4 text-base sm:text-lg text-white/90 max-w-2xl mx-auto">
         Layanan sewa sepeda MTB &amp; lipat, dokumentasi, dan paket privat dengan jadwal yang jelas serta pemesanan cepat via WhatsApp.
@@ -559,12 +559,12 @@
       </div>
       <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
         <div class="theme-card rounded-3xl p-6 border shadow-sm">
-          <span class="text-xs font-bold uppercase text-emerald-600">Paket Santai</span>
+          <span class="text-xs font-bold uppercase text-emerald-600">Paket 15k</span>
           <div class="text-2xl font-extrabold mt-1">Rp15.000 <span class="text-xs font-normal theme-muted">/ jam</span></div>
           <p class="mt-2 text-sm theme-muted">Rute bebas. Stok MTB (maks. 20) &amp; sepeda lipat (maks. 2). Jaminan identitas berlaku.</p>
         </div>
         <div class="theme-card rounded-3xl p-6 border-2 border-emerald-500/60 shadow-sm">
-          <span class="text-xs font-bold uppercase text-amber-600">Paket Privat (Default)</span>
+          <span class="text-xs font-bold uppercase text-amber-600">Privat (Default)</span>
           <div class="text-2xl font-extrabold mt-1">Rp100.000 <span class="text-xs font-normal theme-muted">/ 1,5 jam</span></div>
           <p class="mt-2 text-sm theme-muted">Dokumentasi &amp; guide. Rute terarah. Gratis drone otomatis min. 5 sepeda.</p>
         </div>
@@ -608,7 +608,7 @@
             <div>
               <label for="paketSelect" class="block text-[11px] font-semibold mb-1 theme-muted">Paket</label>
               <select id="paketSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                <option value="santai">Santai (Rp15.000/jam)</option>
+                <option value="15k">Paket 15k (Rp15.000/jam)</option>
                 <option value="privat" selected>Privat (Rp100.000/1,5 jam)</option>
               </select>
             </div>
@@ -692,7 +692,7 @@
               <label for="dpInput" class="text-[11px] font-semibold theme-muted">Nominal DP (Manual / Opsi Klik)</label>
               <span id="dpNotice" class="text-[10px] font-semibold text-emerald-600"></span>
             </div>
-            <input id="dpInput" type="number" min="0" step="5000" value="50000" placeholder="Nominal DP" aria-label="Nominal DP" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm" />
+            <input id="dpInput" type="number" min="50000" step="5000" value="50000" placeholder="Nominal DP" aria-label="Nominal DP" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm" />
             <div class="flex flex-wrap gap-1.5">
               <button type="button" data-dp="0" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer">Rp0</button>
               <button type="button" data-dp="25000" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer">Rp25.000</button>
@@ -700,9 +700,16 @@
               <button type="button" data-dp="100000" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer">Rp100.000</button>
             </div>
           </div>
-          <div class="p-3 rounded-2xl border theme-card space-y-2 self-start">
-            <label for="buktiInput" class="block text-[11px] font-semibold theme-muted">Bukti Transfer (Opsional)</label>
-            <input id="buktiInput" type="file" accept="image/*" aria-label="Bukti transfer" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+
+          <!-- Kartu Bukti Transaksi tanpa input file -->
+          <div class="p-3.5 rounded-2xl border theme-card space-y-2 self-start">
+            <div class="text-xs font-bold text-emerald-600">Bukti Transaksi</div>
+            <p class="text-xs theme-muted leading-relaxed">
+              Setelah klik <span class="font-semibold">Kirim WA</span>, pesan booking otomatis tersalin. Kirimkan foto bukti transfer/QRIS langsung di ruang chat <span class="font-semibold">WA Admin</span>.
+            </p>
+            <a href="https://wa.me/628811331107" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:underline">
+              Buka Chat WA Admin (08811331107) →
+            </a>
           </div>
         </div>
       </div>
@@ -784,7 +791,7 @@
     const DEFAULT_PL = 'https://lh3.googleusercontent.com/d/1bKl9ZB4q5Q-MVhDwjcw8zDjdYNr6-wxX';
     const DEFAULT_QRIS = 'https://lh3.googleusercontent.com/d/1rfVHe8ycE7DGLKKqgOphPXg_nS_KjHTK';
 
-    const state = { mtb: 2, lipat: 0, seat: 0, tripod: 0, durasi: 1.5, buktiNama: '' };
+    const state = { mtb: 2, lipat: 0, seat: 0, tripod: 0, durasi: 1.5 };
 
     const REGION_FALLBACK = {
       'Jawa Tengah': {
@@ -1024,12 +1031,14 @@
 
     const formatRp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 
-    function syncDpChips(dpValue, isLunas) {
+    function syncDpChips(dpValue, isLunas, minDp) {
       document.querySelectorAll('.dp-chip').forEach(btn => {
-        const isActive = !isLunas && Number(btn.dataset.dp) === Number(dpValue);
-        btn.disabled = Boolean(isLunas);
-        btn.setAttribute('aria-disabled', isLunas ? 'true' : 'false');
-        btn.className = isLunas
+        const chipVal = Number(btn.dataset.dp) || 0;
+        const disabled = Boolean(isLunas) || chipVal < minDp;
+        const isActive = !disabled && chipVal === Number(dpValue);
+        btn.disabled = disabled;
+        btn.setAttribute('aria-disabled', disabled ? 'true' : 'false');
+        btn.className = disabled
           ? 'dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-200 text-slate-400 cursor-not-allowed opacity-70'
           : (isActive
             ? 'dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white cursor-pointer'
@@ -1037,7 +1046,7 @@
       });
       const noticeEl = $('dpNotice');
       if (noticeEl) {
-        noticeEl.textContent = isLunas ? 'Wajib LUNAS (total < Rp50.000)' : 'Opsional / Manual';
+        noticeEl.textContent = isLunas ? 'Wajib LUNAS (total < Rp50.000)' : 'Min. DP Rp50.000';
       }
     }
 
@@ -1045,6 +1054,7 @@
       try {
         const paketSelectEl = $('paketSelect');
         const paket = paketSelectEl ? paketSelectEl.value : 'privat';
+        const paketLabel = paket === 'privat' ? 'Privat' : 'Paket 15k';
         const jamMulai = $('jam')?.value || '07:00';
         const durasi = state.durasi;
         const jamSelesai = addMinutes(jamMulai, durasi * 60);
@@ -1082,6 +1092,7 @@
 
         const dpInputEl = $('dpInput');
         const isLunas = total < 50000;
+        const minDp = isLunas ? total : 50000;
         let dp = 0;
         let sisa = 0;
 
@@ -1089,6 +1100,8 @@
           dp = total;
           sisa = 0;
           if (dpInputEl) {
+            dpInputEl.min = String(total);
+            dpInputEl.max = String(total);
             dpInputEl.value = String(total);
             dpInputEl.disabled = true;
             dpInputEl.setAttribute('aria-disabled', 'true');
@@ -1096,37 +1109,53 @@
           }
         } else {
           if (dpInputEl) {
+            dpInputEl.min = '50000';
+            dpInputEl.max = String(total);
             dpInputEl.disabled = false;
             dpInputEl.setAttribute('aria-disabled', 'false');
             dpInputEl.classList.remove('bg-slate-100', 'cursor-not-allowed');
-            dp = Math.max(0, Number(dpInputEl.value) || 0);
+            const rawDp = Number(dpInputEl.value);
+            dp = Number.isFinite(rawDp) ? Math.min(total, Math.max(50000, rawDp)) : 50000;
+            if (document.activeElement !== dpInputEl || rawDp < 50000 || rawDp > total) {
+              dpInputEl.value = String(dp);
+            }
           }
           sisa = Math.max(0, total - dp);
         }
-        syncDpChips(dp, isLunas);
+        syncDpChips(dp, isLunas, minDp);
 
         const { full: alamat } = getSelectedRegionText();
         const alamatPreview = $('alamatPreview');
-        if (alamatPreview) alamatPreview.textContent = 'Alamat terpilih: ' + (alamat || '-');
+        if (alamatPreview) alamatPreview.textContent = alamat || '-';
 
         const lines = [
-          '📋 BOOKING SEWA SEPEDA RAWA PENING',
-          `📅 Tanggal: ${$('tanggal')?.value || '-'}`,
-          `🕘 Waktu: ${jamMulai} – ${jamSelesai} WIB (${paket === 'privat' ? 'Privat ' + durasi + ' jam' : 'Santai ' + durasi + ' jam'})`,
-          `👤 Nama: ${$('nama')?.value || '-'}`,
-          `📍 Alamat: ${alamat || '-'}`,
-          '🚲 Jumlah Sepeda:',
-          `- MTB: ${state.mtb}`,
-          `- Lipat: ${state.lipat}`,
-          `- Total: ${totalSepeda}`
+          '📋 *BOOKING SEWA SEPEDA RAWA PENING*',
+          '',
+          `📅 Tanggal  : ${$('tanggal')?.value || '-'}`,
+          `🕘 Waktu    : ${jamMulai} – ${jamSelesai} WIB (${paketLabel} ${durasi} jam)`,
+          `📦 Paket    : ${paketLabel}`,
+          `👤 Nama     : ${$('nama')?.value || '-'}`,
+          `📞 No. WA   : ${$('waPemesan')?.value || '-'}`,
+          `📍 Alamat   : ${alamat || '-'}`,
+          '',
+          '🚲 *Jumlah Sepeda*',
+          `• MTB   : ${state.mtb}`,
+          `• Lipat : ${state.lipat}`,
+          `• Total : ${totalSepeda}`
         ];
-        if (extraLines.length) lines.push('➕ Tambahan / Dokumentasi:', ...extraLines);
+        if (extraLines.length) {
+          lines.push('', '➕ *Tambahan / Dokumentasi*', ...extraLines.map(l => l.replace(/^- /, '• ')));
+        }
         lines.push(
-          `💰 Total: ${formatRp(total)}`,
-          `💳 DP: ${formatRp(dp)}`,
-          `💵 Sisa: ${formatRp(sisa)}`,
-          `📌 Status: ${isLunas || sisa === 0 ? 'LUNAS' : 'DP'}`,
-          `📎 Bukti Transfer: ${state.buktiNama || 'Belum dilampirkan'}`
+          '',
+          '💰 *Rincian Pembayaran*',
+          `• Total  : ${formatRp(total)}`,
+          `• DP     : ${formatRp(dp)}${isLunas ? ' (Wajib LUNAS)' : ' (min. Rp50.000)'}`,
+          `• Sisa   : ${formatRp(sisa)}`,
+          `• Status : ${isLunas || sisa === 0 ? 'LUNAS' : 'DP'}`,
+          '',
+          '📎 *Bukti Transaksi*',
+          'Kirim foto bukti transfer/QRIS langsung di chat WA Admin.'
         );
 
         const msg = lines.join('\n');
@@ -1292,12 +1321,20 @@
         btn.addEventListener('click', () => {
           if (btn.disabled) return;
           const dpInputEl = $('dpInput');
-          if (dpInputEl) dpInputEl.value = String(Number(btn.dataset.dp) || 0);
+          if (dpInputEl) {
+            dpInputEl.value = String(Number(btn.dataset.dp) || 50000);
+            dpInputEl.blur();
+          }
           updateBooking();
         });
       });
 
       $('dpInput')?.addEventListener('input', updateBooking);
+      $('dpInput')?.addEventListener('change', e => {
+        const val = Number(e.target.value);
+        if (!Number.isFinite(val)) e.target.value = '50000';
+        updateBooking();
+      });
 
       ['nama', 'waPemesan', 'tanggal', 'jam', 'addIphone', 'addDrone', 'addCam'].forEach(id => {
         const el = $(id);
@@ -1306,9 +1343,10 @@
         el.addEventListener('change', updateBooking);
       });
 
-      $('buktiInput')?.addEventListener('change', e => {
-        state.buktiNama = e.target.files?.[0]?.name || '';
-        updateBooking();
+      $('sendWaBtn')?.addEventListener('click', () => {
+        const msg = $('waPreview')?.textContent || '';
+        if (msg) copyTextFallback(msg);
+        showToast('Pesan disalin. Kirim foto bukti transaksi di chat WA Admin.');
       });
 
       $('copyWaBtn')?.addEventListener('click', () => {
