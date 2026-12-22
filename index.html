@@ -331,7 +331,7 @@
   <!-- Navbar -->
   <header class="sticky top-0 z-40 backdrop-blur-md theme-card/90 border-b">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="#beranda" class="font-bold text-base sm:text-lg tracking-tight flex items-center gap-2 text-emerald-600 shrink-0">
+      <a href="#beranda" id="brandLogoLink" class="font-bold text-base sm:text-lg tracking-tight flex items-center gap-2 text-emerald-600 shrink-0">
         <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white text-sm" aria-hidden="true">🚲</span>
         <span>Sewa Sepeda Rawapening</span>
       </a>
@@ -564,7 +564,7 @@
           <p class="mt-2 text-sm theme-muted">Rute bebas. Stok MTB (maks. 20) &amp; sepeda lipat (maks. 2). Jaminan identitas berlaku.</p>
         </div>
         <div class="theme-card rounded-3xl p-6 border-2 border-emerald-500/60 shadow-sm">
-          <span class="text-xs font-bold uppercase text-amber-600">Paket Privat</span>
+          <span class="text-xs font-bold uppercase text-amber-600">Paket Privat (Default)</span>
           <div class="text-2xl font-extrabold mt-1">Rp100.000 <span class="text-xs font-normal theme-muted">/ 1,5 jam</span></div>
           <p class="mt-2 text-sm theme-muted">Dokumentasi &amp; guide. Rute terarah. Gratis drone otomatis min. 5 sepeda.</p>
         </div>
@@ -609,17 +609,22 @@
               <label for="paketSelect" class="block text-[11px] font-semibold mb-1 theme-muted">Paket</label>
               <select id="paketSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
                 <option value="santai">Santai (Rp15.000/jam)</option>
-                <option value="privat">Privat (Rp100.000/1,5 jam)</option>
+                <option value="privat" selected>Privat (Rp100.000/1,5 jam)</option>
               </select>
             </div>
             <div>
               <span class="block text-[11px] font-semibold mb-1 theme-muted">Durasi</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-dur="1" class="dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">1j</button>
-                <button type="button" data-dur="1.5" class="dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">1,5j</button>
-                <button type="button" data-dur="2" class="dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer">2j</button>
-                <button type="button" data-dur="3" class="dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">3j</button>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-dur="1" class="dur-btn flex-1 min-w-[44px] py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">1j</button>
+                <button type="button" data-dur="1.5" class="dur-btn flex-1 min-w-[44px] py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer">1,5j</button>
+                <button type="button" data-dur="2" class="dur-btn flex-1 min-w-[44px] py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">2j</button>
+                <button type="button" data-dur="3" class="dur-btn flex-1 min-w-[44px] py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">3j</button>
               </div>
+              <div class="mt-2 flex items-center gap-2">
+                <label for="durasiManual" class="text-[11px] font-semibold theme-muted shrink-0">Manual (jam):</label>
+                <input id="durasiManual" type="number" min="0.5" max="12" step="0.5" value="1.5" aria-label="Durasi manual dalam jam" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-semibold" />
+              </div>
+              <p id="durasiHint" class="mt-1 text-[10px] theme-muted">Paket Privat default 1,5 jam (bisa disesuaikan manual jika perlu).</p>
             </div>
           </div>
         </div>
@@ -660,7 +665,7 @@
         </div>
 
         <div class="grid sm:grid-cols-3 gap-2 text-xs">
-          <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addIphone" type="checkbox" class="accent-emerald-600" /><span>iPhone (Rp50rb)</span></label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addIphone" type="checkbox" class="accent-emerald-600" /><span>iPhone (Rp80rb)</span></label>
           <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addDrone" type="checkbox" class="accent-emerald-600" /><span id="droneLabel">Drone (Rp250rb)</span></label>
           <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addCam" type="checkbox" class="accent-emerald-600" /><span>Kamera Pro (Rp300rb)</span></label>
         </div>
@@ -682,8 +687,23 @@
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3 text-slate-900">
-          <input id="dpInput" type="number" min="0" step="5000" value="50000" placeholder="Nominal DP" aria-label="Nominal DP" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm" />
-          <input id="buktiInput" type="file" accept="image/*" aria-label="Bukti transfer" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs" />
+          <div class="p-3 rounded-2xl border theme-card space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="dpInput" class="text-[11px] font-semibold theme-muted">Nominal DP (Manual / Opsi Klik)</label>
+              <span id="dpNotice" class="text-[10px] font-semibold text-emerald-600"></span>
+            </div>
+            <input id="dpInput" type="number" min="0" step="5000" value="50000" placeholder="Nominal DP" aria-label="Nominal DP" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm" />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-dp="0" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer">Rp0</button>
+              <button type="button" data-dp="25000" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer">Rp25.000</button>
+              <button type="button" data-dp="50000" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white cursor-pointer">Rp50.000</button>
+              <button type="button" data-dp="100000" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer">Rp100.000</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl border theme-card space-y-2 self-start">
+            <label for="buktiInput" class="block text-[11px] font-semibold theme-muted">Bukti Transfer (Opsional)</label>
+            <input id="buktiInput" type="file" accept="image/*" aria-label="Bukti transfer" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+          </div>
         </div>
       </div>
 
@@ -764,7 +784,7 @@
     const DEFAULT_PL = 'https://lh3.googleusercontent.com/d/1bKl9ZB4q5Q-MVhDwjcw8zDjdYNr6-wxX';
     const DEFAULT_QRIS = 'https://lh3.googleusercontent.com/d/1rfVHe8ycE7DGLKKqgOphPXg_nS_KjHTK';
 
-    const state = { mtb: 2, lipat: 0, seat: 0, tripod: 0, durasi: 2, buktiNama: '' };
+    const state = { mtb: 2, lipat: 0, seat: 0, tripod: 0, durasi: 1.5, buktiNama: '' };
 
     const REGION_FALLBACK = {
       'Jawa Tengah': {
@@ -785,9 +805,12 @@
       }
     };
 
+    const $ = id => document.getElementById(id);
+
     let toastTimer = null;
     function showToast(msg) {
-      const box = document.getElementById('toastBox');
+      const box = $('toastBox');
+      if (!box) return;
       box.textContent = msg;
       box.classList.remove('hidden');
       clearTimeout(toastTimer);
@@ -809,11 +832,17 @@
     }
 
     function applyImages() {
-      document.getElementById('basecampImg').src = getImgSrc('ssr_basecamp_img', DEFAULT_BASECAMP);
-      document.getElementById('parkirMotorImg').src = getImgSrc('ssr_parkir_motor_img', DEFAULT_PARKIR_MOTOR);
-      document.getElementById('parkirMobilImg').src = getImgSrc('ssr_parkir_mobil_img', DEFAULT_PARKIR_MOBIL);
-      document.getElementById('pricelistImg').src = getImgSrc('ssr_pl_img', DEFAULT_PL);
-      document.getElementById('qrisImg').src = getImgSrc('ssr_qris_img', DEFAULT_QRIS);
+      const map = [
+        ['basecampImg', 'ssr_basecamp_img', DEFAULT_BASECAMP],
+        ['parkirMotorImg', 'ssr_parkir_motor_img', DEFAULT_PARKIR_MOTOR],
+        ['parkirMobilImg', 'ssr_parkir_mobil_img', DEFAULT_PARKIR_MOBIL],
+        ['pricelistImg', 'ssr_pl_img', DEFAULT_PL],
+        ['qrisImg', 'ssr_qris_img', DEFAULT_QRIS]
+      ];
+      map.forEach(([id, key, fallback]) => {
+        const el = $(id);
+        if (el) el.src = getImgSrc(key, fallback);
+      });
     }
 
     function resetImagesOverride() {
@@ -837,27 +866,22 @@
       writeStorage('ssr_theme_mode', safe);
       const active = safe === 'auto' ? resolveAutoTheme() : safe;
       document.documentElement.setAttribute('data-theme', active);
-      document.getElementById('themeLabel').textContent = safe === 'auto' ? `Auto · ${THEME_META[active]}` : THEME_META[active];
+      const lbl = $('themeLabel');
+      if (lbl) lbl.textContent = safe === 'auto' ? `Auto · ${THEME_META[active]}` : THEME_META[active];
     }
     function resetThemeAuto() {
       removeStorage('ssr_theme_mode');
       applyTheme('auto');
       showToast('Tema dikembalikan ke Auto.');
     }
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const cur = readStorage('ssr_theme_mode', 'auto');
-      applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
-    });
 
     // Alamat bertingkat dengan fallback wilayah lokal
-    const provSel = document.getElementById('provinsi');
-    const kotaSel = document.getElementById('kota');
-    const kecSel = document.getElementById('kecamatan');
     let REGION_API_READY = false;
     const API_BASE = 'https://www.emsifa.com/api-wilayah-indonesia/api';
     const apiCache = { provinces: null, regencies: {}, districts: {} };
 
     function fillSelect(selectEl, items, selectedValue) {
+      if (!selectEl) return;
       selectEl.innerHTML = items.map(item => `<option value="${item.id}" data-name="${item.name}">${item.name}</option>`).join('');
       if (selectedValue) {
         const match = items.find(i => String(i.id) === String(selectedValue) || i.name.toLowerCase() === String(selectedValue).toLowerCase());
@@ -877,9 +901,12 @@
     }
 
     function getSelectedRegionText() {
-      const p = provSel.options[provSel.selectedIndex]?.dataset.name || provSel.value || '';
-      const k = kotaSel.options[kotaSel.selectedIndex]?.dataset.name || kotaSel.value || '';
-      const d = kecSel.options[kecSel.selectedIndex]?.dataset.name || kecSel.value || '';
+      const provSel = $('provinsi');
+      const kotaSel = $('kota');
+      const kecSel = $('kecamatan');
+      const p = provSel?.options[provSel.selectedIndex]?.dataset.name || provSel?.value || '';
+      const k = kotaSel?.options[kotaSel.selectedIndex]?.dataset.name || kotaSel?.value || '';
+      const d = kecSel?.options[kecSel.selectedIndex]?.dataset.name || kecSel?.value || '';
       return { p, k, d, full: [d && `Kec. ${d}`, k, p].filter(Boolean).join(', ') };
     }
 
@@ -887,9 +914,9 @@
       const { p, k, d } = getSelectedRegionText();
       document.querySelectorAll('[data-addr-chip]').forEach(btn => {
         const active =
-          btn.dataset.prov.toLowerCase() === p.toLowerCase() &&
-          btn.dataset.kota.toLowerCase() === k.toLowerCase() &&
-          btn.dataset.kec.toLowerCase() === d.toLowerCase();
+          (btn.dataset.prov || '').toLowerCase() === p.toLowerCase() &&
+          (btn.dataset.kota || '').toLowerCase() === k.toLowerCase() &&
+          (btn.dataset.kec || '').toLowerCase() === d.toLowerCase();
         btn.className = active
           ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white border border-emerald-600 cursor-pointer'
           : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 cursor-pointer';
@@ -897,30 +924,48 @@
     }
 
     async function populateKota(preferredKota = '', preferredKec = '') {
+      const provSel = $('provinsi');
+      const kotaSel = $('kota');
+      if (!provSel || !kotaSel) return;
       const provId = provSel.value;
-      if (REGION_API_READY) {
-        if (!apiCache.regencies[provId]) apiCache.regencies[provId] = await fetchJsonSafe(`${API_BASE}/regencies/${provId}.json`);
-        fillSelect(kotaSel, apiCache.regencies[provId].map(r => ({ id: r.id, name: r.name })), preferredKota);
-        await populateKec(preferredKec);
-        return;
+      try {
+        if (REGION_API_READY) {
+          if (!apiCache.regencies[provId]) apiCache.regencies[provId] = await fetchJsonSafe(`${API_BASE}/regencies/${provId}.json`);
+          fillSelect(kotaSel, apiCache.regencies[provId].map(r => ({ id: r.id, name: r.name })), preferredKota);
+          await populateKec(preferredKec);
+          return;
+        }
+      } catch (_) {
+        REGION_API_READY = false;
       }
       fillSelect(kotaSel, Object.keys(REGION_FALLBACK[provId] || {}).map(name => ({ id: name, name })), preferredKota);
       await populateKec(preferredKec);
     }
 
     async function populateKec(preferredKec = '') {
+      const provSel = $('provinsi');
+      const kotaSel = $('kota');
+      const kecSel = $('kecamatan');
+      if (!provSel || !kotaSel || !kecSel) return;
       const kotaId = kotaSel.value;
-      if (REGION_API_READY) {
-        if (!apiCache.districts[kotaId]) apiCache.districts[kotaId] = await fetchJsonSafe(`${API_BASE}/districts/${kotaId}.json`);
-        fillSelect(kecSel, apiCache.districts[kotaId].map(d => ({ id: d.id, name: d.name })), preferredKec);
-      } else {
-        fillSelect(kecSel, (REGION_FALLBACK[provSel.value]?.[kotaId] || []).map(name => ({ id: name, name })), preferredKec);
+      try {
+        if (REGION_API_READY) {
+          if (!apiCache.districts[kotaId]) apiCache.districts[kotaId] = await fetchJsonSafe(`${API_BASE}/districts/${kotaId}.json`);
+          fillSelect(kecSel, apiCache.districts[kotaId].map(d => ({ id: d.id, name: d.name })), preferredKec);
+        } else {
+          fillSelect(kecSel, (REGION_FALLBACK[provSel.value]?.[kotaId] || []).map(name => ({ id: name, name })), preferredKec);
+        }
+      } catch (_) {
+        REGION_API_READY = false;
+        fillSelect(kecSel, (REGION_FALLBACK['Jawa Tengah']?.['Kab. Semarang'] || []).map(name => ({ id: name, name })), 'Tuntang');
       }
       highlightQuickAddressChips();
       updateBooking();
     }
 
     async function setQuickAddress(provName, kotaName, kecName) {
+      const provSel = $('provinsi');
+      if (!provSel) return;
       if (REGION_API_READY && apiCache.provinces) {
         const provObj = apiCache.provinces.find(p => p.name.toLowerCase().includes(provName.toLowerCase()));
         if (provObj) { provSel.value = provObj.id; await populateKota(kotaName, kecName); return; }
@@ -930,6 +975,8 @@
     }
 
     async function initRegions() {
+      const provSel = $('provinsi');
+      if (!provSel) return;
       try {
         apiCache.provinces = await fetchJsonSafe(`${API_BASE}/provinces.json`);
         REGION_API_READY = true;
@@ -942,32 +989,30 @@
       }
     }
 
-    provSel.addEventListener('change', () => populateKota());
-    kotaSel.addEventListener('change', () => populateKec());
-    kecSel.addEventListener('change', () => { highlightQuickAddressChips(); updateBooking(); });
-
-    // Slot waktu & durasi
-    document.querySelectorAll('.slot-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.getElementById('jam').value = btn.dataset.slot;
-        document.querySelectorAll('.slot-btn').forEach(b => b.className = 'slot-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 cursor-pointer');
-        btn.className = 'slot-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer';
-        updateBooking();
+    function syncDurationButtons(val) {
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        const isMatch = Number(b.dataset.dur) === Number(val);
+        b.className = isMatch
+          ? 'dur-btn flex-1 min-w-[44px] py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer'
+          : 'dur-btn flex-1 min-w-[44px] py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer';
       });
-    });
+    }
 
-    document.querySelectorAll('.dur-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.durasi = Number(btn.dataset.dur);
-        document.querySelectorAll('.dur-btn').forEach(b => b.className = 'dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer');
-        btn.className = 'dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer';
-        updateBooking();
-      });
-    });
+    function setDurationValue(rawVal) {
+      const durasiManualInput = $('durasiManual');
+      let num = Number(rawVal);
+      if (!Number.isFinite(num) || num <= 0) num = 0.5;
+      num = Math.min(12, Math.max(0.5, Math.round(num * 2) / 2));
+      state.durasi = num;
+      if (durasiManualInput) durasiManualInput.value = String(num);
+      syncDurationButtons(num);
+      updateBooking();
+    }
 
     function stepVal(key, delta, min, max) {
       state[key] = Math.min(max, Math.max(min, state[key] + delta));
-      document.getElementById(key + 'Val').textContent = state[key];
+      const el = $(key + 'Val');
+      if (el) el.textContent = String(state[key]);
       updateBooking();
     }
 
@@ -979,67 +1024,120 @@
 
     const formatRp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 
-    function updateBooking() {
-      const paket = document.getElementById('paketSelect').value;
-      const jamMulai = document.getElementById('jam').value || '07:00';
-      const durasi = paket === 'privat' ? 1.5 : state.durasi;
-      const jamSelesai = addMinutes(jamMulai, durasi * 60);
-      document.getElementById('waktuRingkas').textContent = `${jamMulai} – ${jamSelesai} WIB (${durasi} jam)`;
-
-      const totalSepeda = state.mtb + state.lipat;
-      const freeDrone = paket === 'privat' && totalSepeda >= 5;
-      document.getElementById('droneLabel').textContent = freeDrone ? 'Drone (GRATIS)' : 'Drone (Rp250rb)';
-
-      let total = paket === 'privat' ? totalSepeda * 100000 : totalSepeda * 15000 * durasi;
-      total += state.seat * 10000 + state.tripod * 10000;
-
-      const extraLines = [];
-      if (state.seat > 0) extraLines.push(`- Seat Baby: ${state.seat} (${formatRp(state.seat * 10000)})`);
-      if (state.tripod > 0) extraLines.push(`- Tripod: ${state.tripod} (${formatRp(state.tripod * 10000)})`);
-      if (document.getElementById('addIphone').checked) { total += 50000; extraLines.push('- Dok. iPhone (Rp50.000)'); }
-      if (document.getElementById('addDrone').checked || freeDrone) {
-        if (freeDrone) extraLines.push('- Drone: GRATIS (Promo min. 5 sepeda)');
-        else { total += 250000; extraLines.push('- Drone (Rp250.000)'); }
+    function syncDpChips(dpValue, isLunas) {
+      document.querySelectorAll('.dp-chip').forEach(btn => {
+        const isActive = !isLunas && Number(btn.dataset.dp) === Number(dpValue);
+        btn.disabled = Boolean(isLunas);
+        btn.setAttribute('aria-disabled', isLunas ? 'true' : 'false');
+        btn.className = isLunas
+          ? 'dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-200 text-slate-400 cursor-not-allowed opacity-70'
+          : (isActive
+            ? 'dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white cursor-pointer'
+            : 'dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer');
+      });
+      const noticeEl = $('dpNotice');
+      if (noticeEl) {
+        noticeEl.textContent = isLunas ? 'Wajib LUNAS (total < Rp50.000)' : 'Opsional / Manual';
       }
-      if (document.getElementById('addCam').checked) { total += 300000; extraLines.push('- Kamera Pro (Rp300.000)'); }
-
-      const dp = Number(document.getElementById('dpInput').value) || 0;
-      const sisa = Math.max(0, total - dp);
-      const { full: alamat } = getSelectedRegionText();
-      document.getElementById('alamatPreview').textContent = 'Alamat terpilih: ' + (alamat || '-');
-
-      const lines = [
-        '📋 BOOKING SEWA SEPEDA RAWA PENING',
-        `📅 Tanggal: ${document.getElementById('tanggal').value || '-'}`,
-        `🕘 Waktu: ${jamMulai} – ${jamSelesai} WIB (${paket === 'privat' ? 'Privat 1,5 jam' : 'Santai ' + durasi + ' jam'})`,
-        `👤 Nama: ${document.getElementById('nama').value || '-'}`,
-        `📍 Alamat: ${alamat || '-'}`,
-        '🚲 Jumlah Sepeda:',
-        `- MTB: ${state.mtb}`,
-        `- Lipat: ${state.lipat}`,
-        `- Total: ${totalSepeda}`
-      ];
-      if (extraLines.length) lines.push('➕ Tambahan / Dokumentasi:', ...extraLines);
-      lines.push(
-        `💰 Total: ${formatRp(total)}`,
-        `💳 DP: ${formatRp(dp)}`,
-        `💵 Sisa: ${formatRp(sisa)}`,
-        `📎 Bukti Transfer: ${state.buktiNama || 'Belum dilampirkan'}`
-      );
-
-      const msg = lines.join('\n');
-      document.getElementById('waPreview').textContent = msg;
-      document.getElementById('sendWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
-    ['nama', 'waPemesan', 'tanggal', 'jam', 'paketSelect', 'addIphone', 'addDrone', 'addCam', 'dpInput'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateBooking);
-      document.getElementById(id).addEventListener('change', updateBooking);
-    });
-    document.getElementById('buktiInput').addEventListener('change', e => {
-      state.buktiNama = e.target.files?.[0]?.name || '';
-      updateBooking();
-    });
+    function updateBooking() {
+      try {
+        const paketSelectEl = $('paketSelect');
+        const paket = paketSelectEl ? paketSelectEl.value : 'privat';
+        const jamMulai = $('jam')?.value || '07:00';
+        const durasi = state.durasi;
+        const jamSelesai = addMinutes(jamMulai, durasi * 60);
+
+        const waktuRingkas = $('waktuRingkas');
+        if (waktuRingkas) waktuRingkas.textContent = `${jamMulai} – ${jamSelesai} WIB (${durasi} jam)`;
+
+        const durasiHint = $('durasiHint');
+        if (durasiHint) {
+          durasiHint.textContent = paket === 'privat'
+            ? 'Paket Privat default 1,5 jam (bisa disesuaikan manual jika perlu).'
+            : 'Pilih chip cepat atau isi durasi manual (0,5–12 jam, kelipatan 0,5).';
+        }
+
+        const totalSepeda = state.mtb + state.lipat;
+        const freeDrone = paket === 'privat' && totalSepeda >= 5;
+        const droneLabel = $('droneLabel');
+        if (droneLabel) droneLabel.textContent = freeDrone ? 'Drone (GRATIS)' : 'Drone (Rp250rb)';
+
+        let total = paket === 'privat'
+          ? totalSepeda * 100000 * (durasi / 1.5)
+          : totalSepeda * 15000 * durasi;
+        total = Math.round(total);
+        total += state.seat * 10000 + state.tripod * 10000;
+
+        const extraLines = [];
+        if (state.seat > 0) extraLines.push(`- Seat Baby: ${state.seat} (${formatRp(state.seat * 10000)})`);
+        if (state.tripod > 0) extraLines.push(`- Tripod: ${state.tripod} (${formatRp(state.tripod * 10000)})`);
+        if ($('addIphone')?.checked) { total += 80000; extraLines.push('- Dok. iPhone (Rp80.000)'); }
+        if ($('addDrone')?.checked || freeDrone) {
+          if (freeDrone) extraLines.push('- Drone: GRATIS (Promo min. 5 sepeda)');
+          else { total += 250000; extraLines.push('- Drone (Rp250.000)'); }
+        }
+        if ($('addCam')?.checked) { total += 300000; extraLines.push('- Kamera Pro (Rp300.000)'); }
+
+        const dpInputEl = $('dpInput');
+        const isLunas = total < 50000;
+        let dp = 0;
+        let sisa = 0;
+
+        if (isLunas) {
+          dp = total;
+          sisa = 0;
+          if (dpInputEl) {
+            dpInputEl.value = String(total);
+            dpInputEl.disabled = true;
+            dpInputEl.setAttribute('aria-disabled', 'true');
+            dpInputEl.classList.add('bg-slate-100', 'cursor-not-allowed');
+          }
+        } else {
+          if (dpInputEl) {
+            dpInputEl.disabled = false;
+            dpInputEl.setAttribute('aria-disabled', 'false');
+            dpInputEl.classList.remove('bg-slate-100', 'cursor-not-allowed');
+            dp = Math.max(0, Number(dpInputEl.value) || 0);
+          }
+          sisa = Math.max(0, total - dp);
+        }
+        syncDpChips(dp, isLunas);
+
+        const { full: alamat } = getSelectedRegionText();
+        const alamatPreview = $('alamatPreview');
+        if (alamatPreview) alamatPreview.textContent = 'Alamat terpilih: ' + (alamat || '-');
+
+        const lines = [
+          '📋 BOOKING SEWA SEPEDA RAWA PENING',
+          `📅 Tanggal: ${$('tanggal')?.value || '-'}`,
+          `🕘 Waktu: ${jamMulai} – ${jamSelesai} WIB (${paket === 'privat' ? 'Privat ' + durasi + ' jam' : 'Santai ' + durasi + ' jam'})`,
+          `👤 Nama: ${$('nama')?.value || '-'}`,
+          `📍 Alamat: ${alamat || '-'}`,
+          '🚲 Jumlah Sepeda:',
+          `- MTB: ${state.mtb}`,
+          `- Lipat: ${state.lipat}`,
+          `- Total: ${totalSepeda}`
+        ];
+        if (extraLines.length) lines.push('➕ Tambahan / Dokumentasi:', ...extraLines);
+        lines.push(
+          `💰 Total: ${formatRp(total)}`,
+          `💳 DP: ${formatRp(dp)}`,
+          `💵 Sisa: ${formatRp(sisa)}`,
+          `📌 Status: ${isLunas || sisa === 0 ? 'LUNAS' : 'DP'}`,
+          `📎 Bukti Transfer: ${state.buktiNama || 'Belum dilampirkan'}`
+        );
+
+        const msg = lines.join('\n');
+        const waPreview = $('waPreview');
+        if (waPreview) waPreview.textContent = msg;
+        const sendWaBtn = $('sendWaBtn');
+        if (sendWaBtn) sendWaBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      } catch (err) {
+        console.error('updateBooking error:', err);
+      }
+    }
 
     function copyTextFallback(text) {
       const temp = document.createElement('textarea');
@@ -1053,16 +1151,6 @@
       document.body.removeChild(temp);
     }
 
-    document.getElementById('copyWaBtn').addEventListener('click', () => {
-      copyTextFallback(document.getElementById('waPreview').textContent);
-      showToast('Pesan WA disalin.');
-    });
-    document.getElementById('copyNmidBtn').addEventListener('click', () => {
-      copyTextFallback('ID1026551246204');
-      showToast('NMID ID1026551246204 disalin.');
-    });
-
-    // Konverter tautan Google Drive / gambar di Admin Panel
     function toDirectMediaUrl(rawUrl) {
       const trimmed = (rawUrl || '').trim();
       if (!trimmed) return '';
@@ -1073,22 +1161,8 @@
       return trimmed;
     }
 
-    document.getElementById('convertGeminiBtn').addEventListener('click', () => {
-      const converted = toDirectMediaUrl(document.getElementById('geminiLinkInput').value);
-      document.getElementById('geminiDirectOutput').value = converted;
-      showToast(converted ? 'Link berhasil dikonversi.' : 'Masukkan tautan terlebih dahulu.');
-    });
-
-    document.getElementById('copyGeminiBtn').addEventListener('click', () => {
-      const val = document.getElementById('geminiDirectOutput').value;
-      if (!val) return;
-      copyTextFallback(val);
-      showToast('Direct link disalin.');
-    });
-
-    // Bangun partikel alam (ilalang bergoyang & kunang-kunang/serbuk sari)
     function initNatureParticles() {
-      const reedField = document.getElementById('reedField');
+      const reedField = $('reedField');
       if (reedField && !reedField.childElementCount) {
         const count = 28;
         for (let i = 0; i < count; i += 1) {
@@ -1102,7 +1176,7 @@
         }
       }
 
-      const fireflyField = document.getElementById('fireflyField');
+      const fireflyField = $('fireflyField');
       if (fireflyField && !fireflyField.childElementCount) {
         const spots = [
           [12, 58, 22, -18], [24, 42, -20, -24], [38, 66, 18, -14], [52, 48, -24, -18],
@@ -1123,7 +1197,9 @@
     }
 
     function bindOverride(inputId, key) {
-      document.getElementById(inputId).addEventListener('change', e => {
+      const el = $(inputId);
+      if (!el) return;
+      el.addEventListener('change', e => {
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
@@ -1135,43 +1211,141 @@
         reader.readAsDataURL(file);
       });
     }
-    bindOverride('overrideBasecamp', 'ssr_basecamp_img');
-    bindOverride('overrideParkirMotor', 'ssr_parkir_motor_img');
-    bindOverride('overrideParkirMobil', 'ssr_parkir_mobil_img');
-    bindOverride('overridePl', 'ssr_pl_img');
-    bindOverride('overrideQris', 'ssr_qris_img');
 
     function openZoom(src, title) {
-      document.getElementById('zoomImg').src = src;
-      document.getElementById('zoomTitle').textContent = title;
-      const m = document.getElementById('zoomModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
+      const img = $('zoomImg');
+      const ttl = $('zoomTitle');
+      const m = $('zoomModal');
+      if (!m || !img || !ttl) return;
+      img.src = src;
+      ttl.textContent = title || '';
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
-    function closeZoom() { const m = document.getElementById('zoomModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function closeZoom() {
+      const m = $('zoomModal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
 
     function openAdmin() {
-      const m = document.getElementById('adminModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
+      const m = $('adminModal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
-    function closeAdmin() { const m = document.getElementById('adminModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function closeAdmin() {
+      const m = $('adminModal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
 
-    const openAdminBtn = document.getElementById('openAdminBtn');
-    if (openAdminBtn) openAdminBtn.addEventListener('click', openAdmin);
-
-    // Unlock Admin Panel via URL hash (#admin)
     function checkAdminHash() {
       if (window.location.hash.toLowerCase() === '#admin') {
         openAdmin();
       }
     }
-    window.addEventListener('hashchange', checkAdminHash);
 
-    // Unlock Admin Panel via 5x klik cepat pada logo brand
-    let brandClicks = 0;
-    let brandClickTimer = null;
-    const brandLink = document.querySelector('header a[href="#beranda"]');
-    if (brandLink) {
-      brandLink.addEventListener('click', () => {
+    document.addEventListener('DOMContentLoaded', () => {
+      $('themeBtn')?.addEventListener('click', () => {
+        const cur = readStorage('ssr_theme_mode', 'auto');
+        applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
+      });
+
+      $('provinsi')?.addEventListener('change', () => populateKota());
+      $('kota')?.addEventListener('change', () => populateKec());
+      $('kecamatan')?.addEventListener('change', () => { highlightQuickAddressChips(); updateBooking(); });
+
+      document.querySelectorAll('.slot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const jamEl = $('jam');
+          if (jamEl) jamEl.value = btn.dataset.slot;
+          document.querySelectorAll('.slot-btn').forEach(b => b.className = 'slot-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 cursor-pointer');
+          btn.className = 'slot-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer';
+          updateBooking();
+        });
+      });
+
+      document.querySelectorAll('.dur-btn').forEach(btn => {
+        btn.addEventListener('click', () => setDurationValue(btn.dataset.dur));
+      });
+
+      $('durasiManual')?.addEventListener('input', e => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isFinite(val)) return;
+        const clamped = Math.min(12, Math.max(0.5, val));
+        state.durasi = clamped;
+        syncDurationButtons(clamped);
+        updateBooking();
+      });
+
+      $('durasiManual')?.addEventListener('change', e => setDurationValue(e.target.value));
+
+      $('paketSelect')?.addEventListener('change', () => {
+        if ($('paketSelect').value === 'privat') setDurationValue(1.5);
+        else updateBooking();
+      });
+
+      document.querySelectorAll('.dp-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          const dpInputEl = $('dpInput');
+          if (dpInputEl) dpInputEl.value = String(Number(btn.dataset.dp) || 0);
+          updateBooking();
+        });
+      });
+
+      $('dpInput')?.addEventListener('input', updateBooking);
+
+      ['nama', 'waPemesan', 'tanggal', 'jam', 'addIphone', 'addDrone', 'addCam'].forEach(id => {
+        const el = $(id);
+        if (!el) return;
+        el.addEventListener('input', updateBooking);
+        el.addEventListener('change', updateBooking);
+      });
+
+      $('buktiInput')?.addEventListener('change', e => {
+        state.buktiNama = e.target.files?.[0]?.name || '';
+        updateBooking();
+      });
+
+      $('copyWaBtn')?.addEventListener('click', () => {
+        copyTextFallback($('waPreview')?.textContent || '');
+        showToast('Pesan WA disalin.');
+      });
+      $('copyNmidBtn')?.addEventListener('click', () => {
+        copyTextFallback('ID1026551246204');
+        showToast('NMID ID1026551246204 disalin.');
+      });
+
+      $('convertGeminiBtn')?.addEventListener('click', () => {
+        const converted = toDirectMediaUrl($('geminiLinkInput')?.value || '');
+        const out = $('geminiDirectOutput');
+        if (out) out.value = converted;
+        showToast(converted ? 'Link berhasil dikonversi.' : 'Masukkan tautan terlebih dahulu.');
+      });
+
+      $('copyGeminiBtn')?.addEventListener('click', () => {
+        const val = $('geminiDirectOutput')?.value || '';
+        if (!val) return;
+        copyTextFallback(val);
+        showToast('Direct link disalin.');
+      });
+
+      bindOverride('overrideBasecamp', 'ssr_basecamp_img');
+      bindOverride('overrideParkirMotor', 'ssr_parkir_motor_img');
+      bindOverride('overrideParkirMobil', 'ssr_parkir_mobil_img');
+      bindOverride('overridePl', 'ssr_pl_img');
+      bindOverride('overrideQris', 'ssr_qris_img');
+
+      $('openAdminBtn')?.addEventListener('click', openAdmin);
+      window.addEventListener('hashchange', checkAdminHash);
+
+      let brandClicks = 0;
+      let brandClickTimer = null;
+      $('brandLogoLink')?.addEventListener('click', () => {
         brandClicks += 1;
         clearTimeout(brandClickTimer);
         brandClickTimer = setTimeout(() => { brandClicks = 0; }, 1600);
@@ -1181,26 +1355,27 @@
           showToast('Admin Panel terbuka.');
         }
       });
-    }
 
-    // Unlock Admin Panel via shortcut Ctrl+Shift+A (atau Cmd+Shift+A)
-    document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        openAdmin();
-        showToast('Admin Panel terbuka.');
-      }
-      if (e.key === 'Escape') { closeAdmin(); closeZoom(); }
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          openAdmin();
+          showToast('Admin Panel terbuka.');
+        }
+        if (e.key === 'Escape') { closeAdmin(); closeZoom(); }
+      });
+
+      // Inisialisasi awal
+      initNatureParticles();
+      applyImages();
+      applyTheme(readStorage('ssr_theme_mode', 'auto'));
+      initRegions();
+      updateBooking();
+      checkAdminHash();
+      setInterval(() => {
+        if (readStorage('ssr_theme_mode', 'auto') === 'auto') applyTheme('auto');
+      }, 60000);
     });
-
-    // Inisialisasi
-    initNatureParticles();
-    applyImages();
-    applyTheme(readStorage('ssr_theme_mode', 'auto'));
-    initRegions();
-    updateBooking();
-    checkAdminHash();
-    setInterval(() => { if (readStorage('ssr_theme_mode', 'auto') === 'auto') applyTheme('auto'); }, 60000);
   </script>
 </body>
 </html>
