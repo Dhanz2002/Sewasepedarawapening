@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sewa Sepeda Rawapening — Tuntang, Kab. Semarang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Theme tokens: Auto resolves by device hour to Emerald, Telaga, Senja, or Malam */
+    :root,
+    [data-theme="emerald"] {
+      --hero-1: #064e3b;
+      --hero-2: #047857;
+      --hero-3: #0f766e;
+      --accent: #10b981;
+      --page-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: rgba(148, 163, 184, 0.35);
+      --wave-1: #f8fafc;
+      --wave-2: rgba(248, 250, 252, 0.58);
+    }
+
+    [data-theme="telaga"] {
+      --hero-1: #0c4a6e;
+      --hero-2: #0369a1;
+      --hero-3: #0d9488;
+      --accent: #0ea5e9;
+      --page-bg: #f4f9fc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: rgba(14, 165, 233, 0.25);
+      --wave-1: #f4f9fc;
+      --wave-2: rgba(244, 249, 252, 0.58);
+    }
+
+    [data-theme="senja"] {
+      --hero-1: #7c2d12;
+      --hero-2: #c2410c;
+      --hero-3: #b45309;
+      --accent: #f59e0b;
+      --page-bg: #fffaf5;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: rgba(245, 158, 11, 0.3);
+      --wave-1: #fffaf5;
+      --wave-2: rgba(255, 250, 245, 0.58);
+    }
+
+    [data-theme="malam"] {
+      --hero-1: #020617;
+      --hero-2: #0f172a;
+      --hero-3: #134e4a;
+      --accent: #34d399;
+      --page-bg: #0b1120;
+      --card-bg: #111827;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(148, 163, 184, 0.22);
+      --wave-1: #0b1120;
+      --wave-2: rgba(11, 17, 32, 0.65);
+    }
+
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--page-bg) !important;
+      color: var(--text-main) !important;
+      transition: background-color 0.45s ease, color 0.3s ease;
+    }
+
+    .theme-card {
+      background-color: var(--card-bg) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-soft) !important;
+      transition: background-color 0.4s ease, color 0.3s ease, border-color 0.3s ease, transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .theme-muted {
+      color: var(--text-muted) !important;
+    }
+
+    /* Animated hero gradient forced above utility classes */
+    .hero-animated {
+      background-image: linear-gradient(125deg, var(--hero-1), var(--hero-2), var(--hero-3), var(--hero-1)) !important;
+      background-size: 320% 320% !important;
+      animation: heroShift 11s ease-in-out infinite !important;
+    }
+
+    @keyframes heroShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(54px);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.24), transparent 70%);
+      top: -80px; left: -60px;
+      animation: orbA 11s ease-in-out infinite !important;
+    }
+    .orb-2 {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      opacity: 0.38;
+      bottom: 18px; right: -50px;
+      animation: orbB 14s ease-in-out infinite !important;
+    }
+    .orb-3 {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(254,243,199,0.26), transparent 70%);
+      top: 30%; left: 55%;
+      animation: orbC 9.5s ease-in-out infinite !important;
+    }
+
+    @keyframes orbA {
+      0%, 100% { transform: translate3d(0,0,0) scale(1); }
+      50% { transform: translate3d(44px,28px,0) scale(1.1); }
+    }
+    @keyframes orbB {
+      0%, 100% { transform: translate3d(0,0,0) scale(1); }
+      50% { transform: translate3d(-46px,-24px,0) scale(1.12); }
+    }
+    @keyframes orbC {
+      0%, 100% { transform: translate3d(0,0,0); }
+      50% { transform: translate3d(-28px,26px,0); }
+    }
+
+    /* Dual-layer SVG wave tracks */
+    .wave-wrap {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 64px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .wave-track {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      width: 200%;
+      will-change: transform;
+    }
+    .wave-track--slow { animation: waveMove 18s linear infinite !important; }
+    .wave-track--fast { animation: waveMove 11s linear infinite reverse !important; }
+    .wave-track svg { width: 50%; height: 100%; flex-shrink: 0; }
+
+    @keyframes waveMove {
+      0% { transform: translate3d(0,0,0); }
+      100% { transform: translate3d(-50%,0,0); }
+    }
+
+    /* Social card micro-animations */
+    .sosmed-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+    }
+    .sosmed-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+      transform: translateX(-140%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+    .sosmed-card:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.35);
+    }
+    .sosmed-card:hover::after {
+      transform: translateX(140%);
+    }
+    .sosmed-icon {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sosmed-card:hover .sosmed-icon {
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    @keyframes softRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); }
+    }
+    .sosmed-pulse {
+      animation: softRing 2.5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-animated, .orb-1, .orb-2, .orb-3, .wave-track--slow, .wave-track--fast, .sosmed-pulse {
+        animation: none !important;
+      }
+      .sosmed-card, .sosmed-card::after, .sosmed-icon {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden">
+
+  <!-- Non-blocking Toast -->
+  <div id="toastBox" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[70] hidden max-w-sm rounded-2xl bg-slate-950 text-white px-4 py-3 text-xs font-semibold shadow-2xl border border-emerald-400/50"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md theme-card/90 border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#beranda" class="font-bold text-base sm:text-lg tracking-tight flex items-center gap-2 text-emerald-600 shrink-0">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white text-sm" aria-hidden="true">🚲</span>
+        <span>Sewa Sepeda Rawapening</span>
+      </a>
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-5 text-sm font-medium theme-muted">
+        <a href="#sosmed" class="hover:text-emerald-600">Sosmed</a>
+        <a href="#basecamp" class="hover:text-emerald-600">Basecamp &amp; Parkir</a>
+        <a href="#paket" class="hover:text-emerald-600">Paket</a>
+        <a href="#booking" class="hover:text-emerald-600">Booking</a>
+        <a href="#qris" class="hover:text-emerald-600">QRIS</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeBtn" type="button" title="Ganti tema: Auto / Emerald / Telaga / Senja / Malam" class="min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-500/35 bg-emerald-50 text-emerald-950 hover:bg-emerald-100 cursor-pointer">
+          Tema: <span id="themeLabel">Auto</span>
+        </button>
+        <button id="openAdminBtn" type="button" class="min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+          Admin Panel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative overflow-hidden hero-animated text-white pt-16 pb-28">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm border border-white/25 mb-5">
+        Buka 07.00–17.00 WIB · Rejosari Kidul, Kalibeji, Tuntang, Kab. Semarang
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+        Gowes santai, nikmati suasana Rawa Pening.
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-white/90 max-w-2xl mx-auto">
+        Layanan sewa sepeda MTB &amp; lipat, dokumentasi, dan paket privat dengan jadwal yang jelas serta pemesanan cepat via WhatsApp.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#booking" class="min-h-[44px] inline-flex items-center px-6 py-3 rounded-2xl bg-white text-emerald-950 font-bold text-sm shadow-lg hover:bg-emerald-50">Booking Sekarang</a>
+        <a href="#basecamp" class="min-h-[44px] inline-flex items-center px-6 py-3 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm hover:bg-white/25">Basecamp &amp; Parkir</a>
+      </div>
+    </div>
+    <div class="wave-wrap" aria-hidden="true">
+      <div class="wave-track wave-track--slow">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C200,110 400,10 600,60 C800,110 1000,10 1200,60 L1200,120 L0,120 Z" fill="var(--wave-2)"></path></svg>
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C200,110 400,10 600,60 C800,110 1000,10 1200,60 L1200,120 L0,120 Z" fill="var(--wave-2)"></path></svg>
+      </div>
+      <div class="wave-track wave-track--fast">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,75 C240,25 360,115 600,70 C840,25 960,115 1200,75 L1200,120 L0,120 Z" fill="var(--wave-1)"></path></svg>
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,75 C240,25 360,115 600,70 C840,25 960,115 1200,75 L1200,120 L0,120 Z" fill="var(--wave-1)"></path></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Social Media Bar -->
+  <section id="sosmed" class="max-w-6xl mx-auto px-4 -mt-12 relative z-20">
+    <div class="theme-card rounded-3xl p-5 sm:p-6 shadow-xl border">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Kanal Resmi Admin</p>
+          <h2 class="text-lg sm:text-xl font-bold">Media Sosial &amp; Kontak</h2>
+        </div>
+        <span class="text-xs theme-muted">WA: 08811331107 · Sewasepedarawapening@gmail.com</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-slate-900">
+        <a href="https://www.instagram.com/sewasepedarawapening" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-pink-50 border border-pink-200 hover:bg-pink-100">
+          <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white shadow-sm" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold">Instagram</div>
+            <div class="text-[11px] text-slate-600 truncate">@sewasepedarawapening</div>
+          </div>
+        </a>
+
+        <a href="https://www.tiktok.com/@sewasepedarawapening" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-slate-100 border border-slate-200 hover:bg-slate-200">
+          <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-white shadow-sm" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.6 5.2A4.6 4.6 0 0 0 20 6.6v2.7a7.3 7.3 0 0 1-3.4-1v6.2a5.5 5.5 0 1 1-5.5-5.5c.4 0 .8 0 1.2.1v2.8a2.8 2.8 0 1 0 1.6 2.5V4h2.7Z"></path>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold">TikTok</div>
+            <div class="text-[11px] text-slate-600 truncate">@sewasepedarawapening</div>
+          </div>
+        </a>
+
+        <a href="https://www.facebook.com/share/19BgHNxRSW/?mibextid=wwXIfr" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-blue-50 border border-blue-200 hover:bg-blue-100">
+          <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1877F2] text-white shadow-sm" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.8 20v-7.2h2.4l.4-2.8h-2.8V8.2c0-.8.2-1.4 1.4-1.4h1.5V4.3c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V10H9v2.8h2.4V20h2.4Z"></path>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold">Facebook</div>
+            <div class="text-[11px] text-slate-600 truncate">Halaman Resmi</div>
+          </div>
+        </a>
+
+        <a href="https://wa.me/628811331107" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100">
+          <span class="sosmed-icon sosmed-pulse inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-sm" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 4a8 8 0 0 0-6.9 12l-1 3.7 3.8-1A8 8 0 1 0 12 4Zm4.6 11.4c-.2.6-1.2 1.1-1.7 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.2.1.8-.1 1.4Z"></path>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold">WhatsApp</div>
+            <div class="text-[11px] text-slate-600 truncate">08811331107</div>
+          </div>
+        </a>
+
+        <a href="https://maps.app.goo.gl/pjBqRWwP8dr9WNaTA?g_st=ic" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-amber-50 border border-amber-200 hover:bg-amber-100">
+          <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EA4335] text-white shadow-sm" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3.5A6.5 6.5 0 0 0 5.5 10c0 4.9 6.5 10.5 6.5 10.5S18.5 14.9 18.5 10A6.5 6.5 0 0 0 12 3.5Zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"></path>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold">Google Maps</div>
+            <div class="text-[11px] text-slate-600 truncate">Lokasi Titik</div>
+          </div>
+        </a>
+
+        <a href="mailto:Sewasepedarawapening@gmail.com" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-sky-50 border border-sky-200 hover:bg-sky-100">
+          <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-sm" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+              <path d="m4 7 8 6 8-6"></path>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold">Email</div>
+            <div class="text-[11px] text-slate-600 truncate">Sewasepedarawapening@gmail.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Basecamp & Area Parkir -->
+  <section id="basecamp" class="max-w-6xl mx-auto px-4 mt-10">
+    <div class="theme-card rounded-3xl p-6 border shadow-sm space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Titik Kumpul &amp; Kendaraan</span>
+          <h2 class="text-2xl font-bold mt-1">Basecamp &amp; Area Parkir</h2>
+          <p class="text-xs theme-muted mt-1">Catatan: jika ada pembaruan alamat/titik lapangan terbaru, konfirmasi ulang ke admin sebelum berangkat.</p>
+        </div>
+        <a href="https://maps.app.goo.gl/pjBqRWwP8dr9WNaTA?g_st=ic" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-600 hover:underline">Buka Google Maps →</a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 items-start">
+        <div class="rounded-2xl overflow-hidden border theme-card">
+          <img id="basecampImg" src="https://lh3.googleusercontent.com/d/1AX_gBcEGguHxoWe989_6Ebj53hzWTYRK" alt="Basecamp Utama Sewa Sepeda Rawapening" onerror="this.onerror=null;this.src='https://placehold.co/640x480/064e3b/ffffff?text=Basecamp+Rawapening';" class="w-full h-64 object-cover cursor-pointer" onclick="openZoom(this.src, 'Basecamp Utama (Bukan Area Parkir)')" />
+          <div class="p-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Basecamp &amp; Meetpoint</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">Bukan Area Parkir</span>
+            </div>
+            <p class="mt-2 text-xs theme-muted">Resto Seblak Jowo, Skuter Kita &amp; Meetpoint Jeep (15 Jl. Sraten - Rowosari, Rejosari Kidul, Kalibeji, Tuntang).</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border theme-card">
+          <img id="parkirMotorImg" src="https://lh3.googleusercontent.com/d/1q9AhLtOyVbaG4YpGMOmlBwOK3HOkBokM" alt="Parkir Motor Depan Bengkel" onerror="this.onerror=null;this.src='https://placehold.co/640x480/047857/ffffff?text=Parkir+Motor';" class="w-full h-64 object-cover cursor-pointer" onclick="openZoom(this.src, 'Parkir Motor (Bebas Parkir)')" />
+          <div class="p-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Parkir Motor</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white">Bebas Parkir</span>
+            </div>
+            <p class="mt-2 text-xs theme-muted">Depan bengkel sepeda motor, 15 Jl. Sraten - Rowosari.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border theme-card">
+          <img id="parkirMobilImg" src="https://lh3.googleusercontent.com/d/1FFlbqP4ioLOYEOTbxol-wYIlldiJMjEl" alt="Parkir Mobil GOR Desa Rowosari" onerror="this.onerror=null;this.src='https://placehold.co/640x480/0369a1/ffffff?text=Parkir+Mobil';" class="w-full h-64 object-cover cursor-pointer" onclick="openZoom(this.src, 'Parkir Mobil (Bebas Parkir)')" />
+          <div class="p-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">Parkir Mobil</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white">Bebas Parkir</span>
+            </div>
+            <p class="mt-2 text-xs theme-muted">GOR Desa Rowosari, akses Jl. Raya Sraten.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden border h-56">
+        <iframe
+          title="Peta Sewa Sepeda Rawapening"
+          src="https://www.google.com/maps?q=Rejosari+Kidul,+Kalibeji,+Tuntang,+Semarang&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket & Price List -->
+  <section id="paket" class="max-w-6xl mx-auto px-4 mt-10">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 theme-card rounded-3xl p-5 border shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold">Brosur / Price List</h2>
+          <button type="button" onclick="openZoom(getImgSrc('ssr_pl_img', DEFAULT_PL), 'Price List Sewa Sepeda Rawapening')" class="text-xs font-semibold text-emerald-600 hover:underline cursor-pointer">Perbesar</button>
+        </div>
+        <img id="pricelistImg" src="https://lh3.googleusercontent.com/d/1bKl9ZB4q5Q-MVhDwjcw8zDjdYNr6-wxX" alt="Price List Sewa Sepeda Rawapening" onerror="this.onerror=null;this.src='https://placehold.co/600x800/0f766e/ffffff?text=Price+List';" class="w-full rounded-2xl object-cover cursor-pointer" onclick="openZoom(this.src, 'Price List Sewa Sepeda Rawapening')" />
+      </div>
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+        <div class="theme-card rounded-3xl p-6 border shadow-sm">
+          <span class="text-xs font-bold uppercase text-emerald-600">Paket Santai</span>
+          <div class="text-2xl font-extrabold mt-1">Rp15.000 <span class="text-xs font-normal theme-muted">/ jam</span></div>
+          <p class="mt-2 text-sm theme-muted">Rute bebas. Stok MTB (maks. 20) &amp; sepeda lipat (maks. 2). Jaminan identitas berlaku.</p>
+        </div>
+        <div class="theme-card rounded-3xl p-6 border-2 border-emerald-500/60 shadow-sm">
+          <span class="text-xs font-bold uppercase text-amber-600">Paket Privat</span>
+          <div class="text-2xl font-extrabold mt-1">Rp100.000 <span class="text-xs font-normal theme-muted">/ 1,5 jam</span></div>
+          <p class="mt-2 text-sm theme-muted">Dokumentasi &amp; guide. Rute terarah. Gratis drone otomatis min. 5 sepeda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form & QRIS -->
+  <section id="booking" class="max-w-6xl mx-auto px-4 mt-10 pb-16">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 theme-card rounded-3xl p-6 border shadow-sm space-y-5">
+        <h2 class="text-2xl font-bold">Formulir Pemesanan</h2>
+
+        <div class="grid sm:grid-cols-2 gap-3 text-slate-900">
+          <input id="nama" type="text" placeholder="Nama pemesan" aria-label="Nama pemesan" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="waPemesan" type="tel" placeholder="No. WA pemesan (opsional)" aria-label="Nomor WA pemesan" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm" />
+        </div>
+
+        <div class="p-4 rounded-2xl border theme-card space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase text-emerald-600">Jadwal &amp; Slot Waktu (07.00–17.00 WIB)</span>
+            <span id="waktuRingkas" class="text-xs font-semibold text-emerald-600"></span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 text-slate-900">
+            <div>
+              <label for="tanggal" class="block text-[11px] font-semibold mb-1 theme-muted">Tanggal</label>
+              <input id="tanggal" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+            <div>
+              <label for="jam" class="block text-[11px] font-semibold mb-1 theme-muted">Jam Mulai</label>
+              <input id="jam" type="time" value="07:00" min="07:00" max="17:00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-slot="07:00" class="slot-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer">07:00</button>
+            <button type="button" data-slot="08:30" class="slot-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 cursor-pointer">08:30</button>
+            <button type="button" data-slot="15:30" class="slot-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 cursor-pointer">15:30</button>
+            <button type="button" data-slot="16:00" class="slot-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 cursor-pointer">16:00</button>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 text-slate-900">
+            <div>
+              <label for="paketSelect" class="block text-[11px] font-semibold mb-1 theme-muted">Paket</label>
+              <select id="paketSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                <option value="santai">Santai (Rp15.000/jam)</option>
+                <option value="privat">Privat (Rp100.000/1,5 jam)</option>
+              </select>
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold mb-1 theme-muted">Durasi</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-dur="1" class="dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">1j</button>
+                <button type="button" data-dur="1.5" class="dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">1,5j</button>
+                <button type="button" data-dur="2" class="dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer">2j</button>
+                <button type="button" data-dur="3" class="dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer">3j</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-2xl border text-center">
+            <div class="text-xs font-semibold">MTB (maks 20)</div>
+            <div class="mt-2 flex items-center justify-between gap-1">
+              <button type="button" onclick="stepVal('mtb',-1,0,20)" class="min-h-[40px] w-9 rounded-xl bg-slate-200 text-slate-900 font-bold cursor-pointer">−</button>
+              <span id="mtbVal" class="font-bold">2</span>
+              <button type="button" onclick="stepVal('mtb',1,0,20)" class="min-h-[40px] w-9 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl border text-center">
+            <div class="text-xs font-semibold">Lipat (maks 2)</div>
+            <div class="mt-2 flex items-center justify-between gap-1">
+              <button type="button" onclick="stepVal('lipat',-1,0,2)" class="min-h-[40px] w-9 rounded-xl bg-slate-200 text-slate-900 font-bold cursor-pointer">−</button>
+              <span id="lipatVal" class="font-bold">0</span>
+              <button type="button" onclick="stepVal('lipat',1,0,2)" class="min-h-[40px] w-9 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl border text-center">
+            <div class="text-xs font-semibold">Seat Baby</div>
+            <div class="mt-2 flex items-center justify-between gap-1">
+              <button type="button" onclick="stepVal('seat',-1,0,5)" class="min-h-[40px] w-9 rounded-xl bg-slate-200 text-slate-900 font-bold cursor-pointer">−</button>
+              <span id="seatVal" class="font-bold">0</span>
+              <button type="button" onclick="stepVal('seat',1,0,5)" class="min-h-[40px] w-9 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl border text-center">
+            <div class="text-xs font-semibold">Tripod</div>
+            <div class="mt-2 flex items-center justify-between gap-1">
+              <button type="button" onclick="stepVal('tripod',-1,0,5)" class="min-h-[40px] w-9 rounded-xl bg-slate-200 text-slate-900 font-bold cursor-pointer">−</button>
+              <span id="tripodVal" class="font-bold">0</span>
+              <button type="button" onclick="stepVal('tripod',1,0,5)" class="min-h-[40px] w-9 rounded-xl bg-emerald-600 text-white font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-2 text-xs">
+          <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addIphone" type="checkbox" class="accent-emerald-600" /><span>iPhone (Rp50rb)</span></label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addDrone" type="checkbox" class="accent-emerald-600" /><span id="droneLabel">Drone (Rp250rb)</span></label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addCam" type="checkbox" class="accent-emerald-600" /><span>Kamera Pro (Rp300rb)</span></label>
+        </div>
+
+        <!-- Atomic Address Chips + Cascading Dropdowns -->
+        <div class="p-4 rounded-2xl border theme-card space-y-3">
+          <span class="text-xs font-bold uppercase text-emerald-600">Opsi Alamat (Klik Cepat / Bertingkat)</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-addr-chip data-prov="Jawa Tengah" data-kota="Kab. Semarang" data-kec="Tuntang" onclick="setQuickAddress('Jawa Tengah','Kab. Semarang','Tuntang')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 cursor-pointer">Tuntang, Kab. Semarang</button>
+            <button type="button" data-addr-chip data-prov="Jawa Tengah" data-kota="Kota Salatiga" data-kec="Sidorejo" onclick="setQuickAddress('Jawa Tengah','Kota Salatiga','Sidorejo')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 cursor-pointer">Kota Salatiga</button>
+            <button type="button" data-addr-chip data-prov="Jawa Tengah" data-kota="Kota Semarang" data-kec="Banyumanik" onclick="setQuickAddress('Jawa Tengah','Kota Semarang','Banyumanik')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 cursor-pointer">Kota Semarang</button>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2 text-slate-900">
+            <select id="provinsi" aria-label="Provinsi" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"></select>
+            <select id="kota" aria-label="Kota atau Kabupaten" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"></select>
+            <select id="kecamatan" aria-label="Kecamatan" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"></select>
+          </div>
+          <div id="alamatPreview" class="text-xs font-semibold text-emerald-600"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3 text-slate-900">
+          <input id="dpInput" type="number" min="0" step="5000" value="50000" placeholder="Nominal DP" aria-label="Nominal DP" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="buktiInput" type="file" accept="image/*" aria-label="Bukti transfer" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs" />
+        </div>
+      </div>
+
+      <!-- QRIS & WhatsApp Preview -->
+      <div id="qris" class="lg:col-span-5 space-y-5">
+        <div class="theme-card rounded-3xl p-5 border shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold">Pembayaran QRIS</h3>
+            <button id="copyNmidBtn" type="button" class="text-xs font-semibold text-emerald-600 hover:underline cursor-pointer">Salin NMID</button>
+          </div>
+          <img id="qrisImg" src="https://lh3.googleusercontent.com/d/1rfVHe8ycE7DGLKKqgOphPXg_nS_KjHTK" alt="QRIS Sewa Sepeda Rawapening" onerror="this.onerror=null;this.src='https://placehold.co/480x480/f8fafc/0f172a?text=QRIS+ID1026551246204';" class="w-full max-h-64 object-contain mx-auto rounded-2xl border bg-white p-2 cursor-pointer" onclick="openZoom(this.src, 'QRIS Sewa Sepeda Rawapening')" />
+          <p class="text-[11px] theme-muted mt-2 text-center">NMID: ID1026551246204 · Terminal A01</p>
+        </div>
+
+        <div class="theme-card rounded-3xl p-5 border shadow-sm space-y-3">
+          <h3 class="font-bold">Live Preview WhatsApp</h3>
+          <pre id="waPreview" class="p-3.5 rounded-2xl bg-slate-950 text-emerald-200 text-xs whitespace-pre-wrap overflow-x-auto"></pre>
+          <div class="flex flex-wrap gap-2">
+            <button id="saveOrderBtn" type="button" class="min-h-[44px] px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer">Simpan ke Admin</button>
+            <button id="copyWaBtn" type="button" class="min-h-[44px] px-4 py-3 rounded-2xl bg-slate-200 text-slate-900 text-xs font-bold hover:bg-slate-300 cursor-pointer">Salin</button>
+            <a id="sendWaBtn" href="https://wa.me/628811331107" target="_blank" rel="noopener" class="flex-1 min-h-[44px] inline-flex items-center justify-center py-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">Kirim WA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zoom Modal -->
+  <div id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle" class="fixed inset-0 z-50 hidden bg-black/80 items-center justify-center p-4" onclick="closeZoom()">
+    <div class="max-w-2xl w-full bg-white text-slate-900 rounded-3xl p-4" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-2">
+        <span id="zoomTitle" class="font-bold text-sm"></span>
+        <button type="button" onclick="closeZoom()" class="px-3 py-1 rounded-lg bg-slate-200 text-xs font-bold cursor-pointer">Tutup</button>
+      </div>
+      <img id="zoomImg" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-2xl" />
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" class="fixed inset-0 z-50 hidden bg-black/70 items-center justify-center p-4" onclick="closeAdmin()">
+    <div class="max-w-2xl w-full bg-white text-slate-900 rounded-3xl p-6 max-h-[88vh] overflow-y-auto space-y-5" onclick="event.stopPropagation()">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <h3 id="adminTitle" class="font-bold text-base">Admin Panel (localStorage)</h3>
+        <div class="flex items-center gap-2">
+          <button id="openGeminiPasteBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer">Pop-up Link Gemini</button>
+          <button type="button" onclick="resetThemeAuto()" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold cursor-pointer">Reset ke Auto</button>
+          <button type="button" onclick="closeAdmin()" class="px-3 py-1.5 rounded-lg bg-slate-200 text-xs font-bold cursor-pointer">Tutup</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 text-xs">
+        <div><label class="font-semibold block mb-1">Override Basecamp</label><input id="overrideBasecamp" type="file" accept="image/*" class="w-full" /></div>
+        <div><label class="font-semibold block mb-1">Override Parkir Motor</label><input id="overrideParkirMotor" type="file" accept="image/*" class="w-full" /></div>
+        <div><label class="font-semibold block mb-1">Override Parkir Mobil</label><input id="overrideParkirMobil" type="file" accept="image/*" class="w-full" /></div>
+        <div><label class="font-semibold block mb-1">Override Price List</label><input id="overridePl" type="file" accept="image/*" class="w-full" /></div>
+        <div><label class="font-semibold block mb-1">Override QRIS</label><input id="overrideQris" type="file" accept="image/*" class="w-full" /></div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-bold uppercase text-slate-500">Riwayat Pesanan</h4>
+        <div id="adminOrders" class="space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gemini Link Converter Modal -->
+  <div id="geminiLinkModal" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] hidden bg-slate-950/75 backdrop-blur-sm items-center justify-center p-4" onclick="closeGeminiModal()">
+    <div class="max-w-lg w-full bg-white text-slate-900 rounded-3xl p-5 shadow-2xl space-y-3 text-xs" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h4 class="font-bold text-sm">Pop-up Link Gemini</h4>
+          <p class="text-slate-500">Konversi otomatis link Google Drive ke lh3.googleusercontent.com/d/...</p>
+        </div>
+        <button type="button" onclick="closeGeminiModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <input id="popBasecamp" type="url" placeholder="Link Basecamp (Bukan Area Parkir)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <input id="popParkirMotor" type="url" placeholder="Link Parkir Motor (Bebas Parkir)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <input id="popParkirMobil" type="url" placeholder="Link Parkir Mobil (Bebas Parkir)" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <input id="popPl" type="url" placeholder="Link Brosur / Price List" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <input id="popQris" type="url" placeholder="Link QRIS" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button id="copyGeminiPromptBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold hover:bg-slate-200 cursor-pointer">Salin Prompt Link</button>
+        <button id="resetGeminiLinksBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold hover:bg-rose-100 cursor-pointer">Reset</button>
+        <button id="applyGeminiLinksBtn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 cursor-pointer">Terapkan ke Web</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = '628811331107';
+    const DEFAULT_BASECAMP = 'https://lh3.googleusercontent.com/d/1AX_gBcEGguHxoWe989_6Ebj53hzWTYRK';
+    const DEFAULT_PARKIR_MOTOR = 'https://lh3.googleusercontent.com/d/1q9AhLtOyVbaG4YpGMOmlBwOK3HOkBokM';
+    const DEFAULT_PARKIR_MOBIL = 'https://lh3.googleusercontent.com/d/1FFlbqP4ioLOYEOTbxol-wYIlldiJMjEl';
+    const DEFAULT_PL = 'https://lh3.googleusercontent.com/d/1bKl9ZB4q5Q-MVhDwjcw8zDjdYNr6-wxX';
+    const DEFAULT_QRIS = 'https://lh3.googleusercontent.com/d/1rfVHe8ycE7DGLKKqgOphPXg_nS_KjHTK';
+
+    const state = { mtb: 2, lipat: 0, seat: 0, tripod: 0, durasi: 2, buktiNama: '' };
+
+    const REGION_FALLBACK = {
+      'Jawa Tengah': {
+        'Kab. Semarang': ['Tuntang', 'Banyubiru', 'Ambarawa', 'Ungaran Barat', 'Ungaran Timur', 'Bawen', 'Bergas', 'Sumowono'],
+        'Kota Salatiga': ['Sidorejo', 'Tingkir', 'Argomulyo', 'Sidomukti'],
+        'Kota Semarang': ['Banyumanik', 'Tembalang', 'Candisari', 'Gajahmungkur', 'Semarang Selatan'],
+        'Kab. Boyolali': ['Ampel', 'Banyudono', 'Boyolali', 'Mojosongo'],
+        'Kab. Magelang': ['Mungkid', 'Mertoyudan', 'Grabag', 'Secang']
+      },
+      'DI Yogyakarta': {
+        'Kota Yogyakarta': ['Danurejan', 'Gondokusuman', 'Jetis', 'Umbulharjo'],
+        'Kab. Sleman': ['Depok', 'Mlati', 'Ngaglik', 'Kalasan'],
+        'Kab. Bantul': ['Sewon', 'Banguntapan', 'Kasihan']
+      },
+      'Jawa Timur': {
+        'Kota Surabaya': ['Gubeng', 'Tegalsari', 'Wonokromo', 'Sukolilo'],
+        'Kota Malang': ['Klojen', 'Lowokwaru', 'Blimbing']
+      }
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function readStorage(key, fallback = '') {
+      try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+    }
+    function writeStorage(key, value) {
+      try { localStorage.setItem(key, value); } catch (_) {}
+    }
+    function removeStorage(key) {
+      try { localStorage.removeItem(key); } catch (_) {}
+    }
+
+    function getImgSrc(key, fallback) {
+      return readStorage(key, fallback);
+    }
+
+    function applyImages() {
+      document.getElementById('basecampImg').src = getImgSrc('ssr_basecamp_img', DEFAULT_BASECAMP);
+      document.getElementById('parkirMotorImg').src = getImgSrc('ssr_parkir_motor_img', DEFAULT_PARKIR_MOTOR);
+      document.getElementById('parkirMobilImg').src = getImgSrc('ssr_parkir_mobil_img', DEFAULT_PARKIR_MOBIL);
+      document.getElementById('pricelistImg').src = getImgSrc('ssr_pl_img', DEFAULT_PL);
+      document.getElementById('qrisImg').src = getImgSrc('ssr_qris_img', DEFAULT_QRIS);
+    }
+
+    // Hourly Auto Theme + Manual Toggle
+    const THEMES = ['auto', 'emerald', 'telaga', 'senja', 'malam'];
+    const THEME_META = { emerald: 'Emerald', telaga: 'Telaga', senja: 'Senja', malam: 'Malam' };
+    function resolveAutoTheme() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 11) return 'emerald';
+      if (h >= 11 && h < 15) return 'telaga';
+      if (h >= 15 && h < 18) return 'senja';
+      return 'malam';
+    }
+    function applyTheme(mode) {
+      const safe = THEMES.includes(mode) ? mode : 'auto';
+      writeStorage('ssr_theme_mode', safe);
+      const active = safe === 'auto' ? resolveAutoTheme() : safe;
+      document.documentElement.setAttribute('data-theme', active);
+      document.getElementById('themeLabel').textContent = safe === 'auto' ? `Auto · ${THEME_META[active]}` : THEME_META[active];
+    }
+    function resetThemeAuto() {
+      removeStorage('ssr_theme_mode');
+      applyTheme('auto');
+      showToast('Tema dikembalikan ke Auto.');
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const cur = readStorage('ssr_theme_mode', 'auto');
+      applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
+    });
+
+    // Atomic Address Selector with Emsifa API + local fallback
+    const provSel = document.getElementById('provinsi');
+    const kotaSel = document.getElementById('kota');
+    const kecSel = document.getElementById('kecamatan');
+    let REGION_API_READY = false;
+    const API_BASE = 'https://www.emsifa.com/api-wilayah-indonesia/api';
+    const apiCache = { provinces: null, regencies: {}, districts: {} };
+
+    function fillSelect(selectEl, items, selectedValue) {
+      selectEl.innerHTML = items.map(item => `<option value="${item.id}" data-name="${item.name}">${item.name}</option>`).join('');
+      if (selectedValue) {
+        const match = items.find(i => String(i.id) === String(selectedValue) || i.name.toLowerCase() === String(selectedValue).toLowerCase());
+        if (match) { selectEl.value = match.id; return; }
+      }
+      if (items.length) selectEl.selectedIndex = 0;
+    }
+
+    async function fetchJsonSafe(url) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 2500);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } finally { clearTimeout(timer); }
+    }
+
+    function getSelectedRegionText() {
+      const p = provSel.options[provSel.selectedIndex]?.dataset.name || provSel.value || '';
+      const k = kotaSel.options[kotaSel.selectedIndex]?.dataset.name || kotaSel.value || '';
+      const d = kecSel.options[kecSel.selectedIndex]?.dataset.name || kecSel.value || '';
+      return { p, k, d, full: [d && `Kec. ${d}`, k, p].filter(Boolean).join(', ') };
+    }
+
+    function highlightQuickAddressChips() {
+      const { p, k, d } = getSelectedRegionText();
+      document.querySelectorAll('[data-addr-chip]').forEach(btn => {
+        const active =
+          btn.dataset.prov.toLowerCase() === p.toLowerCase() &&
+          btn.dataset.kota.toLowerCase() === k.toLowerCase() &&
+          btn.dataset.kec.toLowerCase() === d.toLowerCase();
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white border border-emerald-600 cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 cursor-pointer';
+      });
+    }
+
+    async function populateKota(preferredKota = '', preferredKec = '') {
+      const provId = provSel.value;
+      if (REGION_API_READY) {
+        if (!apiCache.regencies[provId]) apiCache.regencies[provId] = await fetchJsonSafe(`${API_BASE}/regencies/${provId}.json`);
+        fillSelect(kotaSel, apiCache.regencies[provId].map(r => ({ id: r.id, name: r.name })), preferredKota);
+        await populateKec(preferredKec);
+        return;
+      }
+      fillSelect(kotaSel, Object.keys(REGION_FALLBACK[provId] || {}).map(name => ({ id: name, name })), preferredKota);
+      await populateKec(preferredKec);
+    }
+
+    async function populateKec(preferredKec = '') {
+      const kotaId = kotaSel.value;
+      if (REGION_API_READY) {
+        if (!apiCache.districts[kotaId]) apiCache.districts[kotaId] = await fetchJsonSafe(`${API_BASE}/districts/${kotaId}.json`);
+        fillSelect(kecSel, apiCache.districts[kotaId].map(d => ({ id: d.id, name: d.name })), preferredKec);
+      } else {
+        fillSelect(kecSel, (REGION_FALLBACK[provSel.value]?.[kotaId] || []).map(name => ({ id: name, name })), preferredKec);
+      }
+      highlightQuickAddressChips();
+      updateBooking();
+    }
+
+    async function setQuickAddress(provName, kotaName, kecName) {
+      if (REGION_API_READY && apiCache.provinces) {
+        const provObj = apiCache.provinces.find(p => p.name.toLowerCase().includes(provName.toLowerCase()));
+        if (provObj) { provSel.value = provObj.id; await populateKota(kotaName, kecName); return; }
+      }
+      provSel.value = provName;
+      await populateKota(kotaName, kecName);
+    }
+
+    async function initRegions() {
+      try {
+        apiCache.provinces = await fetchJsonSafe(`${API_BASE}/provinces.json`);
+        REGION_API_READY = true;
+        fillSelect(provSel, apiCache.provinces.map(p => ({ id: p.id, name: p.name })), 'JAWA TENGAH');
+        await populateKota('KABUPATEN SEMARANG', 'TUNTANG');
+      } catch (_) {
+        REGION_API_READY = false;
+        fillSelect(provSel, Object.keys(REGION_FALLBACK).map(name => ({ id: name, name })), 'Jawa Tengah');
+        await populateKota('Kab. Semarang', 'Tuntang');
+      }
+    }
+
+    provSel.addEventListener('change', () => populateKota());
+    kotaSel.addEventListener('change', () => populateKec());
+    kecSel.addEventListener('change', () => { highlightQuickAddressChips(); updateBooking(); });
+
+    // Time slot & duration chips
+    document.querySelectorAll('.slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('jam').value = btn.dataset.slot;
+        document.querySelectorAll('.slot-btn').forEach(b => b.className = 'slot-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 cursor-pointer');
+        btn.className = 'slot-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer';
+        updateBooking();
+      });
+    });
+
+    document.querySelectorAll('.dur-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.durasi = Number(btn.dataset.dur);
+        document.querySelectorAll('.dur-btn').forEach(b => b.className = 'dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 cursor-pointer');
+        btn.className = 'dur-btn flex-1 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white cursor-pointer';
+        updateBooking();
+      });
+    });
+
+    function stepVal(key, delta, min, max) {
+      state[key] = Math.min(max, Math.max(min, state[key] + delta));
+      document.getElementById(key + 'Val').textContent = state[key];
+      updateBooking();
+    }
+
+    function addMinutes(timeStr, mins) {
+      const [h, m] = (timeStr || '07:00').split(':').map(Number);
+      const total = (h * 60 + m) + Math.round(mins);
+      return `${String(Math.floor(total / 60) % 24).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+    }
+
+    const formatRp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+
+    function updateBooking() {
+      const paket = document.getElementById('paketSelect').value;
+      const jamMulai = document.getElementById('jam').value || '07:00';
+      const durasi = paket === 'privat' ? 1.5 : state.durasi;
+      const jamSelesai = addMinutes(jamMulai, durasi * 60);
+      document.getElementById('waktuRingkas').textContent = `${jamMulai} – ${jamSelesai} WIB (${durasi} jam)`;
+
+      const totalSepeda = state.mtb + state.lipat;
+      const freeDrone = paket === 'privat' && totalSepeda >= 5;
+      document.getElementById('droneLabel').textContent = freeDrone ? 'Drone (GRATIS)' : 'Drone (Rp250rb)';
+
+      let total = paket === 'privat' ? totalSepeda * 100000 : totalSepeda * 15000 * durasi;
+      total += state.seat * 10000 + state.tripod * 10000;
+
+      const extraLines = [];
+      if (state.seat > 0) extraLines.push(`- Seat Baby: ${state.seat} (${formatRp(state.seat * 10000)})`);
+      if (state.tripod > 0) extraLines.push(`- Tripod: ${state.tripod} (${formatRp(state.tripod * 10000)})`);
+      if (document.getElementById('addIphone').checked) { total += 50000; extraLines.push('- Dok. iPhone (Rp50.000)'); }
+      if (document.getElementById('addDrone').checked || freeDrone) {
+        if (freeDrone) extraLines.push('- Drone: GRATIS (Promo min. 5 sepeda)');
+        else { total += 250000; extraLines.push('- Drone (Rp250.000)'); }
+      }
+      if (document.getElementById('addCam').checked) { total += 300000; extraLines.push('- Kamera Pro (Rp300.000)'); }
+
+      const dp = Number(document.getElementById('dpInput').value) || 0;
+      const sisa = Math.max(0, total - dp);
+      const { full: alamat } = getSelectedRegionText();
+      document.getElementById('alamatPreview').textContent = 'Alamat terpilih: ' + (alamat || '-');
+
+      const lines = [
+        '📋 BOOKING SEWA SEPEDA RAWA PENING',
+        `📅 Tanggal: ${document.getElementById('tanggal').value || '-'}`,
+        `🕘 Waktu: ${jamMulai} – ${jamSelesai} WIB (${paket === 'privat' ? 'Privat 1,5 jam' : 'Santai ' + durasi + ' jam'})`,
+        `👤 Nama: ${document.getElementById('nama').value || '-'}`,
+        `📍 Alamat: ${alamat || '-'}`,
+        '🚲 Jumlah Sepeda:',
+        `- MTB: ${state.mtb}`,
+        `- Lipat: ${state.lipat}`,
+        `- Total: ${totalSepeda}`
+      ];
+      if (extraLines.length) lines.push('➕ Tambahan / Dokumentasi:', ...extraLines);
+      lines.push(
+        `💰 Total: ${formatRp(total)}`,
+        `💳 DP: ${formatRp(dp)}`,
+        `💵 Sisa: ${formatRp(sisa)}`,
+        `📎 Bukti Transfer: ${state.buktiNama || 'Belum dilampirkan'}`,
+        'Mohon konfirmasi ketersediaan & update titik lokasi bila ada.'
+      );
+
+      const msg = lines.join('\n');
+      document.getElementById('waPreview').textContent = msg;
+      document.getElementById('sendWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      return { msg, total, dp };
+    }
+
+    ['nama', 'waPemesan', 'tanggal', 'jam', 'paketSelect', 'addIphone', 'addDrone', 'addCam', 'dpInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateBooking);
+      document.getElementById(id).addEventListener('change', updateBooking);
+    });
+    document.getElementById('buktiInput').addEventListener('change', e => {
+      state.buktiNama = e.target.files?.[0]?.name || '';
+      updateBooking();
+    });
+
+    function copyTextFallback(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(temp);
+    }
+
+    document.getElementById('copyWaBtn').addEventListener('click', () => {
+      copyTextFallback(document.getElementById('waPreview').textContent);
+      showToast('Pesan WA disalin.');
+    });
+    document.getElementById('copyNmidBtn').addEventListener('click', () => {
+      copyTextFallback('ID1026551246204');
+      showToast('NMID ID1026551246204 disalin.');
+    });
+
+    // Admin Order History & Status Cycle
+    const ORDER_STATUSES = ['Menunggu', 'DP Masuk', 'Selesai'];
+    function readOrders() {
+      try { return JSON.parse(localStorage.getItem('ssr_orders') || '[]'); } catch (_) { return []; }
+    }
+    function writeOrders(orders) {
+      try { localStorage.setItem('ssr_orders', JSON.stringify(orders)); } catch (_) {}
+    }
+    function renderOrders() {
+      const orders = readOrders();
+      const box = document.getElementById('adminOrders');
+      if (!orders.length) {
+        box.innerHTML = '<p class="text-slate-500">Belum ada pesanan tersimpan.</p>';
+        return;
+      }
+      box.innerHTML = orders.map((o, i) => `
+        <div class="p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold">${o.nama || 'Tanpa Nama'} · ${formatRp(o.total)}</div>
+            <div class="text-slate-500">${o.tanggal || '-'} ${o.jam || ''} · DP ${formatRp(o.dp)}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="cycleOrderStatus(${i})" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold cursor-pointer">${o.status || 'Menunggu'}</button>
+            <button type="button" onclick="deleteOrder(${i})" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold cursor-pointer">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function cycleOrderStatus(i) {
+      const orders = readOrders();
+      if (!orders[i]) return;
+      const idx = ORDER_STATUSES.indexOf(orders[i].status);
+      orders[i].status = ORDER_STATUSES[(idx + 1) % ORDER_STATUSES.length];
+      writeOrders(orders);
+      renderOrders();
+    }
+    function deleteOrder(i) {
+      const orders = readOrders();
+      orders.splice(i, 1);
+      writeOrders(orders);
+      renderOrders();
+    }
+
+    document.getElementById('saveOrderBtn').addEventListener('click', () => {
+      const { total, dp } = updateBooking();
+      const orders = readOrders();
+      orders.unshift({
+        nama: document.getElementById('nama').value.trim(),
+        tanggal: document.getElementById('tanggal').value,
+        jam: document.getElementById('jam').value,
+        total,
+        dp,
+        status: 'Menunggu'
+      });
+      writeOrders(orders);
+      showToast('Pesanan disimpan ke Admin Panel.');
+    });
+
+    function bindOverride(inputId, key) {
+      document.getElementById(inputId).addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          writeStorage(key, reader.result);
+          applyImages();
+          showToast('Gambar berhasil diperbarui.');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    bindOverride('overrideBasecamp', 'ssr_basecamp_img');
+    bindOverride('overrideParkirMotor', 'ssr_parkir_motor_img');
+    bindOverride('overrideParkirMobil', 'ssr_parkir_mobil_img');
+    bindOverride('overridePl', 'ssr_pl_img');
+    bindOverride('overrideQris', 'ssr_qris_img');
+
+    // Gemini Link Converter Modal
+    const GEMINI_MAP = [
+      { popId: 'popBasecamp', key: 'ssr_basecamp_img', fallback: DEFAULT_BASECAMP },
+      { popId: 'popParkirMotor', key: 'ssr_parkir_motor_img', fallback: DEFAULT_PARKIR_MOTOR },
+      { popId: 'popParkirMobil', key: 'ssr_parkir_mobil_img', fallback: DEFAULT_PARKIR_MOBIL },
+      { popId: 'popPl', key: 'ssr_pl_img', fallback: DEFAULT_PL },
+      { popId: 'popQris', key: 'ssr_qris_img', fallback: DEFAULT_QRIS }
+    ];
+
+    function toDirectImgUrl(raw) {
+      const u = (raw || '').trim();
+      if (!u) return '';
+      const mFile = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (mFile) return `https://lh3.googleusercontent.com/d/${mFile[1]}`;
+      const mId = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (u.includes('drive.google.com') && mId) return `https://lh3.googleusercontent.com/d/${mId[1]}`;
+      return u;
+    }
+
+    function openGeminiModal() {
+      GEMINI_MAP.forEach(({ popId, key, fallback }) => {
+        document.getElementById(popId).value = getImgSrc(key, fallback);
+      });
+      const m = document.getElementById('geminiLinkModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeGeminiModal() {
+      const m = document.getElementById('geminiLinkModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    document.getElementById('openGeminiPasteBtn').addEventListener('click', openGeminiModal);
+    document.getElementById('copyGeminiPromptBtn').addEventListener('click', () => {
+      copyTextFallback([
+        'Berikan link Google Drive publik atau direct URL untuk Sewa Sepeda Rawapening:',
+        '1. Basecamp',
+        '2. Parkir Motor',
+        '3. Parkir Mobil',
+        '4. Price List',
+        '5. QRIS'
+      ].join('\n'));
+      showToast('Prompt link disalin.');
+    });
+    document.getElementById('applyGeminiLinksBtn').addEventListener('click', () => {
+      GEMINI_MAP.forEach(({ popId, key }) => {
+        const converted = toDirectImgUrl(document.getElementById(popId).value);
+        if (converted) writeStorage(key, converted);
+        else removeStorage(key);
+      });
+      applyImages();
+      closeGeminiModal();
+      showToast('Link dari Gemini diterapkan.');
+    });
+    document.getElementById('resetGeminiLinksBtn').addEventListener('click', () => {
+      GEMINI_MAP.forEach(({ key }) => removeStorage(key));
+      applyImages();
+      openGeminiModal();
+      showToast('Link direset ke bawaan.');
+    });
+
+    function openZoom(src, title) {
+      document.getElementById('zoomImg').src = src;
+      document.getElementById('zoomTitle').textContent = title;
+      const m = document.getElementById('zoomModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeZoom() { const m = document.getElementById('zoomModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      renderOrders();
+      const m = document.getElementById('adminModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    });
+    function closeAdmin() { const m = document.getElementById('adminModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeGeminiModal(); closeAdmin(); closeZoom(); }
+    });
+
+    // Boot
+    applyImages();
+    applyTheme(readStorage('ssr_theme_mode', 'auto'));
+    initRegions();
+    updateBooking();
+    setInterval(() => { if (readStorage('ssr_theme_mode', 'auto') === 'auto') applyTheme('auto'); }, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && readStorage('ssr_theme_mode', 'auto') === 'auto') applyTheme('auto');
+    });
+  </script>
+</body>
+</html>
