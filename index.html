@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Palet tema otomatis per jam (Emerald, Telaga, Senja, Malam) + override manual */
     :root,
     [data-theme="emerald"] {
       --hero-1: #064e3b;
@@ -105,11 +104,8 @@
       transition: background-color 0.4s ease, color 0.3s ease, border-color 0.3s ease, transform 0.28s ease;
     }
 
-    .theme-muted {
-      color: var(--text-muted) !important;
-    }
+    .theme-muted { color: var(--text-muted) !important; }
 
-    /* Animasi gradient hero, orb, dan ombak 2 lapis */
     .hero-animated {
       background-image: linear-gradient(125deg, var(--hero-1), var(--hero-2), var(--hero-3), var(--hero-1)) !important;
       background-size: 320% 320% !important;
@@ -121,219 +117,64 @@
       50% { background-position: 100% 50%; }
     }
 
-    .orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(54px);
-      pointer-events: none;
-      will-change: transform;
-    }
-    .orb-1 {
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(255,255,255,0.24), transparent 70%);
-      top: -80px; left: -60px;
-      animation: orbA 11s ease-in-out infinite !important;
-    }
-    .orb-2 {
-      width: 260px; height: 260px;
-      background: radial-gradient(circle, var(--accent), transparent 70%);
-      opacity: 0.38;
-      bottom: 18px; right: -50px;
-      animation: orbB 14s ease-in-out infinite !important;
-    }
-    .orb-3 {
-      width: 200px; height: 200px;
-      background: radial-gradient(circle, rgba(254,243,199,0.26), transparent 70%);
-      top: 30%; left: 55%;
-      animation: orbC 9.5s ease-in-out infinite !important;
-    }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(54px); pointer-events: none; will-change: transform; }
+    .orb-1 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.24), transparent 70%); top: -80px; left: -60px; animation: orbA 11s ease-in-out infinite !important; }
+    .orb-2 { width: 260px; height: 260px; background: radial-gradient(circle, var(--accent), transparent 70%); opacity: 0.38; bottom: 18px; right: -50px; animation: orbB 14s ease-in-out infinite !important; }
+    .orb-3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(254,243,199,0.26), transparent 70%); top: 30%; left: 55%; animation: orbC 9.5s ease-in-out infinite !important; }
 
-    @keyframes orbA {
-      0%, 100% { transform: translate3d(0,0,0) scale(1); }
-      50% { transform: translate3d(44px,28px,0) scale(1.1); }
-    }
-    @keyframes orbB {
-      0%, 100% { transform: translate3d(0,0,0) scale(1); }
-      50% { transform: translate3d(-46px,-24px,0) scale(1.12); }
-    }
-    @keyframes orbC {
-      0%, 100% { transform: translate3d(0,0,0); }
-      50% { transform: translate3d(-28px,26px,0); }
-    }
+    @keyframes orbA { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(44px,28px,0) scale(1.1); } }
+    @keyframes orbB { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-46px,-24px,0) scale(1.12); } }
+    @keyframes orbC { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-28px,26px,0); } }
 
-    /* Adegan alam berlapis: matahari/bulan, awan, gunung, ilalang, kunang-kunang */
-    .nature-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
+    .nature-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .celestial-glow { position: absolute; top: 14%; right: 12%; width: 124px; height: 124px; border-radius: 9999px; background: radial-gradient(circle, var(--sky-glow) 0%, rgba(255,255,255,0.12) 45%, transparent 72%); filter: blur(2px); animation: celestialPulse 7s ease-in-out infinite !important; }
+    @keyframes celestialPulse { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; } 50% { transform: translate3d(-10px, 8px, 0) scale(1.08); opacity: 1; } }
 
-    .celestial-glow {
-      position: absolute;
-      top: 14%;
-      right: 12%;
-      width: 124px;
-      height: 124px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, var(--sky-glow) 0%, rgba(255,255,255,0.12) 45%, transparent 72%);
-      filter: blur(2px);
-      animation: celestialPulse 7s ease-in-out infinite !important;
-    }
-
-    @keyframes celestialPulse {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
-      50% { transform: translate3d(-10px, 8px, 0) scale(1.08); opacity: 1; }
-    }
-
-    .cloud-track {
-      position: absolute;
-      top: 10%;
-      left: 0;
-      width: 200%;
-      height: 92px;
-      display: flex;
-      opacity: 0.34;
-      animation: cloudDrift 46s linear infinite !important;
-    }
+    .cloud-track { position: absolute; top: 10%; left: 0; width: 200%; height: 92px; display: flex; opacity: 0.34; animation: cloudDrift 46s linear infinite !important; }
     .cloud-track svg { width: 50%; height: 100%; flex-shrink: 0; }
+    @keyframes cloudDrift { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
 
-    @keyframes cloudDrift {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-
-    .mountain-wrap {
-      position: absolute;
-      bottom: 42px;
-      left: 0;
-      right: 0;
-      height: 118px;
-    }
+    .mountain-wrap { position: absolute; bottom: 42px; left: 0; right: 0; height: 118px; }
     .mountain-wrap svg { width: 100%; height: 100%; display: block; }
 
-    .reed-field {
-      position: absolute;
-      bottom: 10px;
-      left: 0;
-      right: 0;
-      height: 68px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding: 0 2%;
-      gap: 6px;
-    }
-    .reed-blade {
-      width: 4px;
-      border-radius: 9999px 9999px 0 0;
-      background: linear-gradient(to top, var(--reed-color), transparent);
-      transform-origin: bottom center;
-      animation: reedSway var(--sway-dur, 4.2s) ease-in-out infinite !important;
-      animation-delay: var(--sway-delay, 0s) !important;
-    }
+    .reed-field { position: absolute; bottom: 10px; left: 0; right: 0; height: 68px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 2%; gap: 6px; }
+    .reed-blade { width: 4px; border-radius: 9999px 9999px 0 0; background: linear-gradient(to top, var(--reed-color), transparent); transform-origin: bottom center; animation: reedSway var(--sway-dur, 4.2s) ease-in-out infinite !important; animation-delay: var(--sway-delay, 0s) !important; }
+    @keyframes reedSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
 
-    @keyframes reedSway {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(8deg); }
-    }
+    .firefly-field { position: absolute; inset: 0; opacity: var(--firefly-opacity); transition: opacity 0.6s ease; }
+    .firefly { position: absolute; width: 6px; height: 6px; border-radius: 9999px; background: var(--firefly-color); box-shadow: 0 0 10px var(--firefly-color); animation: fireflyFloat var(--fly-dur, 8s) ease-in-out infinite !important; animation-delay: var(--fly-delay, 0s) !important; }
+    @keyframes fireflyFloat { 0%, 100% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0.35; } 50% { transform: translate3d(var(--fly-x, 22px), var(--fly-y, -24px), 0) scale(1.25); opacity: 1; } }
 
-    .firefly-field {
-      position: absolute;
-      inset: 0;
-      opacity: var(--firefly-opacity);
-      transition: opacity 0.6s ease;
-    }
-    .firefly {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: var(--firefly-color);
-      box-shadow: 0 0 10px var(--firefly-color);
-      animation: fireflyFloat var(--fly-dur, 8s) ease-in-out infinite !important;
-      animation-delay: var(--fly-delay, 0s) !important;
-    }
-
-    @keyframes fireflyFloat {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0.35; }
-      50% { transform: translate3d(var(--fly-x, 22px), var(--fly-y, -24px), 0) scale(1.25); opacity: 1; }
-    }
-
-    .wave-wrap {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 64px;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .wave-track {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      width: 200%;
-      will-change: transform;
-    }
+    .wave-wrap { position: absolute; bottom: 0; left: 0; right: 0; height: 64px; overflow: hidden; pointer-events: none; }
+    .wave-track { position: absolute; inset: 0; display: flex; width: 200%; will-change: transform; }
     .wave-track--slow { animation: waveMove 18s linear infinite !important; }
     .wave-track--fast { animation: waveMove 11s linear infinite reverse !important; }
     .wave-track svg { width: 50%; height: 100%; flex-shrink: 0; }
+    @keyframes waveMove { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
 
-    @keyframes waveMove {
-      0% { transform: translate3d(0,0,0); }
-      100% { transform: translate3d(-50%,0,0); }
-    }
-
-    /* Animasi kartu & ikon SVG media sosial */
-    .sosmed-card {
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
-    }
-    .sosmed-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
-      transform: translateX(-140%);
-      transition: transform 0.65s ease;
-      pointer-events: none;
-    }
-    .sosmed-card:hover {
-      transform: translateY(-3px) scale(1.015);
-      box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.35);
-    }
+    .sosmed-card { position: relative; overflow: hidden; transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease; }
+    .sosmed-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%); transform: translateX(-140%); transition: transform 0.65s ease; pointer-events: none; }
+    .sosmed-card:hover { transform: translateY(-3px) scale(1.015); box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.35); }
     .sosmed-card:hover::after { transform: translateX(140%); }
     .sosmed-icon { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .sosmed-card:hover .sosmed-icon { transform: scale(1.12) rotate(-4deg); }
 
-    @keyframes softRing {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
-      50% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); }
-    }
+    @keyframes softRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); } 50% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); } }
     .sosmed-pulse { animation: softRing 2.5s ease-in-out infinite; }
 
-    .field-invalid {
-      border-color: #e11d48 !important;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
-    }
+    .field-invalid { border-color: #e11d48 !important; box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16); }
 
     @media (prefers-reduced-motion: reduce) {
       .hero-animated, .orb-1, .orb-2, .orb-3, .wave-track--slow, .wave-track--fast, .sosmed-pulse,
-      .celestial-glow, .cloud-track, .reed-blade, .firefly {
-        animation: none !important;
-      }
-      .sosmed-card, .sosmed-card::after, .sosmed-icon {
-        transition: none !important;
-      }
+      .celestial-glow, .cloud-track, .reed-blade, .firefly { animation: none !important; }
+      .sosmed-card, .sosmed-card::after, .sosmed-icon { transition: none !important; }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden">
 
-  <!-- Toast notifikasi non-blocking -->
   <div id="toastBox" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[70] hidden max-w-sm rounded-2xl bg-slate-950 text-white px-4 py-3 text-xs font-semibold shadow-2xl border border-emerald-400/50"></div>
 
-  <!-- Navbar -->
   <header class="sticky top-0 z-40 backdrop-blur-md theme-card/90 border-b">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <a href="#beranda" id="brandLogoLink" class="font-bold text-base sm:text-lg tracking-tight flex items-center gap-2 text-emerald-600 shrink-0">
@@ -358,12 +199,10 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section id="beranda" class="relative overflow-hidden hero-animated text-white pt-16 pb-28">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-
     <div class="nature-layer" aria-hidden="true">
       <div class="celestial-glow"></div>
       <div class="cloud-track">
@@ -415,7 +254,6 @@
     </div>
   </section>
 
-  <!-- Sosmed & Kontak -->
   <section id="sosmed" class="max-w-6xl mx-auto px-4 -mt-12 relative z-20">
     <div class="theme-card rounded-3xl p-5 sm:p-6 shadow-xl border">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -428,70 +266,38 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-slate-900">
         <a href="https://www.instagram.com/sewasepedarawapening" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-pink-50 border border-pink-200 hover:bg-pink-100">
           <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white shadow-sm" aria-hidden="true">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-              <circle cx="12" cy="12" r="4"></circle>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
-            </svg>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
           </span>
-          <div class="min-w-0">
-            <div class="text-xs font-bold">Instagram</div>
-            <div class="text-[11px] text-slate-600 truncate">@sewasepedarawapening</div>
-          </div>
+          <div class="min-w-0"><div class="text-xs font-bold">Instagram</div><div class="text-[11px] text-slate-600 truncate">@sewasepedarawapening</div></div>
         </a>
-
         <a href="https://www.tiktok.com/@sewasepedarawapening" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-slate-100 border border-slate-200 hover:bg-slate-200">
           <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-white shadow-sm" aria-hidden="true">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16.6 5.2A4.6 4.6 0 0 0 20 6.6v2.7a7.3 7.3 0 0 1-3.4-1v6.2a5.5 5.5 0 1 1-5.5-5.5c.4 0 .8 0 1.2.1v2.8a2.8 2.8 0 1 0 1.6 2.5V4h2.7Z"></path>
-            </svg>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.2A4.6 4.6 0 0 0 20 6.6v2.7a7.3 7.3 0 0 1-3.4-1v6.2a5.5 5.5 0 1 1-5.5-5.5c.4 0 .8 0 1.2.1v2.8a2.8 2.8 0 1 0 1.6 2.5V4h2.7Z"></path></svg>
           </span>
-          <div class="min-w-0">
-            <div class="text-xs font-bold">TikTok</div>
-            <div class="text-[11px] text-slate-600 truncate">@sewasepedarawapening</div>
-          </div>
+          <div class="min-w-0"><div class="text-xs font-bold">TikTok</div><div class="text-[11px] text-slate-600 truncate">@sewasepedarawapening</div></div>
         </a>
-
         <a href="https://www.facebook.com/share/19BgHNxRSW/?mibextid=wwXIfr" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-blue-50 border border-blue-200 hover:bg-blue-100">
           <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1877F2] text-white shadow-sm" aria-hidden="true">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M13.8 20v-7.2h2.4l.4-2.8h-2.8V8.2c0-.8.2-1.4 1.4-1.4h1.5V4.3c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V10H9v2.8h2.4V20h2.4Z"></path>
-            </svg>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.8 20v-7.2h2.4l.4-2.8h-2.8V8.2c0-.8.2-1.4 1.4-1.4h1.5V4.3c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V10H9v2.8h2.4V20h2.4Z"></path></svg>
           </span>
-          <div class="min-w-0">
-            <div class="text-xs font-bold">Facebook</div>
-            <div class="text-[11px] text-slate-600 truncate">Halaman Resmi</div>
-          </div>
+          <div class="min-w-0"><div class="text-xs font-bold">Facebook</div><div class="text-[11px] text-slate-600 truncate">Halaman Resmi</div></div>
         </a>
-
         <a href="https://wa.me/628811331107" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100">
           <span class="sosmed-icon sosmed-pulse inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-sm" aria-hidden="true">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 4a8 8 0 0 0-6.9 12l-1 3.7 3.8-1A8 8 0 1 0 12 4Zm4.6 11.4c-.2.6-1.2 1.1-1.7 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.2.1.8-.1 1.4Z"></path>
-            </svg>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4a8 8 0 0 0-6.9 12l-1 3.7 3.8-1A8 8 0 1 0 12 4Zm4.6 11.4c-.2.6-1.2 1.1-1.7 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.2.1.8-.1 1.4Z"></path></svg>
           </span>
-          <div class="min-w-0">
-            <div class="text-xs font-bold">WhatsApp</div>
-            <div class="text-[11px] text-slate-600 truncate">08811331107</div>
-          </div>
+          <div class="min-w-0"><div class="text-xs font-bold">WhatsApp</div><div class="text-[11px] text-slate-600 truncate">08811331107</div></div>
         </a>
-
         <a href="https://maps.app.goo.gl/pjBqRWwP8dr9WNaTA?g_st=ic" target="_blank" rel="noopener" class="sosmed-card flex items-center gap-2.5 p-3 rounded-2xl bg-amber-50 border border-amber-200 hover:bg-amber-100">
           <span class="sosmed-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EA4335] text-white shadow-sm" aria-hidden="true">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3.5A6.5 6.5 0 0 0 5.5 10c0 4.9 6.5 10.5 6.5 10.5S18.5 14.9 18.5 10A6.5 6.5 0 0 0 12 3.5Zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"></path>
-            </svg>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5A6.5 6.5 0 0 0 5.5 10c0 4.9 6.5 10.5 6.5 10.5S18.5 14.9 18.5 10A6.5 6.5 0 0 0 12 3.5Zm0 9a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"></path></svg>
           </span>
-          <div class="min-w-0">
-            <div class="text-xs font-bold">Google Maps</div>
-            <div class="text-[11px] text-slate-600 truncate">Lokasi Titik</div>
-          </div>
+          <div class="min-w-0"><div class="text-xs font-bold">Google Maps</div><div class="text-[11px] text-slate-600 truncate">Lokasi Titik</div></div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Basecamp & Area Parkir -->
   <section id="basecamp" class="max-w-6xl mx-auto px-4 mt-10">
     <div class="theme-card rounded-3xl p-6 border shadow-sm space-y-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
@@ -537,7 +343,6 @@
     </div>
   </section>
 
-  <!-- Paket & Brosur -->
   <section id="paket" class="max-w-6xl mx-auto px-4 mt-10">
     <div class="grid lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-5 theme-card rounded-3xl p-5 border shadow-sm">
@@ -551,7 +356,7 @@
         <div class="theme-card rounded-3xl p-6 border shadow-sm">
           <span class="text-xs font-bold uppercase text-emerald-600">Paket 15k</span>
           <div class="text-2xl font-extrabold mt-1">Rp15.000 <span class="text-xs font-normal theme-muted">/ jam</span></div>
-          <p class="mt-2 text-sm theme-muted">Rute bebas. Stok MTB &amp; sepeda lipat menyesuaikan ketersediaan. Jaminan identitas berlaku.</p>
+          <p class="mt-2 text-sm theme-muted">Rute bebas. Stok MTB (maks. 20) &amp; sepeda lipat (maks. 2). Jaminan identitas berlaku.</p>
         </div>
         <div class="theme-card rounded-3xl p-6 border-2 border-emerald-500/60 shadow-sm">
           <span class="text-xs font-bold uppercase text-amber-600">Privat</span>
@@ -562,7 +367,6 @@
     </div>
   </section>
 
-  <!-- Formulir Booking & QRIS -->
   <section id="booking" class="max-w-6xl mx-auto px-4 mt-10 pb-16">
     <div class="grid lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7 theme-card rounded-3xl p-6 border shadow-sm space-y-5">
@@ -628,7 +432,6 @@
           </div>
         </div>
 
-        <!-- Jumlah sepeda bebas (boleh 0) -->
         <div id="bikeGroupBox" class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl p-1 transition">
           <div class="p-3 rounded-2xl border text-center">
             <div class="text-xs font-semibold">MTB (maks 20)</div>
@@ -670,17 +473,8 @@
           <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addCam" type="checkbox" class="accent-emerald-600" /><span>Kamera Pro (Rp300rb)</span></label>
         </div>
 
-        <!-- Opsi Alamat Otomatis -->
         <div class="p-4 rounded-2xl border theme-card space-y-3">
           <span class="text-xs font-bold uppercase text-emerald-600">Alamat (pemesan) *</span>
-          <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addIphone" type="checkbox" class="accent-emerald-600" /><span>iPhone (Rp80rb)</span></label>
-          <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addDrone" type="checkbox" class="accent-emerald-600" /><span id="droneLabel">Drone (Rp250rb)</span></label>
-          <label class="flex items-center gap-2 p-3 rounded-xl border cursor-pointer"><input id="addCam" type="checkbox" class="accent-emerald-600" /><span>Kamera Pro (Rp300rb)</span></label>
-        </div>
-
-        <!-- Opsi Alamat Otomatis -->
-        <div class="p-4 rounded-2xl border theme-card space-y-3">
-          <span class="text-xs font-bold uppercase text-emerald-600">Alamat (Pemesan) *</span>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" data-addr-chip data-prov="Jawa Tengah" data-kota="Kab. Semarang" data-kec="Tuntang" onclick="setQuickAddress('Jawa Tengah','Kab. Semarang','Tuntang')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 cursor-pointer">Tuntang, Kab. Semarang</button>
             <button type="button" data-addr-chip data-prov="Jawa Tengah" data-kota="Kota Salatiga" data-kec="Sidorejo" onclick="setQuickAddress('Jawa Tengah','Kota Salatiga','Sidorejo')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 cursor-pointer">Kota Salatiga</button>
@@ -694,10 +488,9 @@
           <div id="alamatPreview" class="text-xs font-semibold text-emerald-600"></div>
         </div>
 
-        <!-- Catatan Tambahan (Opsional) -->
         <div class="p-4 rounded-2xl border theme-card space-y-2">
           <label for="catatan" class="block text-xs font-bold uppercase text-emerald-600">Catatan Tambahan (Opsional)</label>
-          <textarea id="catatan" rows="2" placeholder="Contoh: minta helm anak, titik kumpul agak siang, request rute santai, dll..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm resize-none"></textarea>
+          <textarea id="catatan" rows="2" placeholder="Contoh: sewa tambahan skuter, pesan jeep, cuaca, request rute, dll..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm resize-none"></textarea>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3 text-slate-900">
@@ -712,6 +505,7 @@
               <button type="button" data-dp="25000" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer">Rp25.000</button>
               <button type="button" data-dp="50000" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white cursor-pointer">Rp50.000</button>
               <button type="button" data-dp="100000" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer">Rp100.000</button>
+              <button type="button" data-dp="lunas" class="dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 cursor-pointer">Lunas</button>
             </div>
           </div>
 
@@ -727,7 +521,6 @@
         </div>
       </div>
 
-      <!-- QRIS & Live Preview WhatsApp -->
       <div id="qris" class="lg:col-span-5 space-y-5">
         <div class="theme-card rounded-3xl p-5 border shadow-sm">
           <div class="flex items-center justify-between mb-2">
@@ -756,7 +549,6 @@
     </div>
   </section>
 
-  <!-- Lightbox Zoom Modal -->
   <div id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle" class="fixed inset-0 z-50 hidden bg-black/80 items-center justify-center p-4" onclick="closeZoom()">
     <div class="max-w-2xl w-full bg-white text-slate-900 rounded-3xl p-4" onclick="event.stopPropagation()">
       <div class="flex justify-between items-center mb-2">
@@ -767,7 +559,6 @@
     </div>
   </div>
 
-  <!-- Admin Panel Modal -->
   <div id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" class="fixed inset-0 z-50 hidden bg-black/70 items-center justify-center p-4" onclick="closeAdmin()">
     <div class="max-w-xl w-full bg-white text-slate-900 rounded-3xl p-6 max-h-[88vh] overflow-y-auto space-y-4" onclick="event.stopPropagation()">
       <div class="flex flex-wrap justify-between items-center gap-2">
@@ -803,14 +594,16 @@
 
   <script>
     const WA_NUMBER = '628811331107';
+    const SHEET_WEBAPP_URL = 'TEMPEL_URL_WEB_APP_EXEC_ANDA_DI_SINI';
     const DEFAULT_BASECAMP = 'https://lh3.googleusercontent.com/d/1AX_gBcEGguHxoWe989_6Ebj53hzWTYRK';
     const DEFAULT_PARKIR_MOTOR = 'https://lh3.googleusercontent.com/d/1q9AhLtOyVbaG4YpGMOmlBwOK3HOkBokM';
     const DEFAULT_PARKIR_MOBIL = 'https://lh3.googleusercontent.com/d/1FFlbqP4ioLOYEOTbxol-wYIlldiJMjEl';
     const DEFAULT_PL = 'https://lh3.googleusercontent.com/d/1bKl9ZB4q5Q-MVhDwjcw8zDjdYNr6-wxX';
     const DEFAULT_QRIS = 'https://lh3.googleusercontent.com/d/1rfVHe8ycE7DGLKKqgOphPXg_nS_KjHTK';
 
-    const state = { mtb: 2, lipat: 0, seat: 0, tripod: 0, durasi: 1.5 };
+    const state = { mtb: 2, lipat: 0, seat: 0, tripod: 0, durasi: 1.5, forceLunas: false };
     let currentWaUrl = `https://wa.me/${WA_NUMBER}`;
+    let currentSheetPayload = null;
     let bookingTouched = false;
 
     const REGION_FALLBACK = {
@@ -844,29 +637,19 @@
       toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
     }
 
-    function readStorage(key, fallback = '') {
-      try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
-    }
-    function writeStorage(key, value) {
-      try { localStorage.setItem(key, value); } catch (_) {}
-    }
-    function removeStorage(key) {
-      try { localStorage.removeItem(key); } catch (_) {}
-    }
-
-    function getImgSrc(key, fallback) {
-      return readStorage(key, fallback);
-    }
+    function readStorage(key, fallback = '') { try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; } }
+    function writeStorage(key, value) { try { localStorage.setItem(key, value); } catch (_) {} }
+    function removeStorage(key) { try { localStorage.removeItem(key); } catch (_) {} }
+    function getImgSrc(key, fallback) { return readStorage(key, fallback); }
 
     function applyImages() {
-      const map = [
+      [
         ['basecampImg', 'ssr_basecamp_img', DEFAULT_BASECAMP],
         ['parkirMotorImg', 'ssr_parkir_motor_img', DEFAULT_PARKIR_MOTOR],
         ['parkirMobilImg', 'ssr_parkir_mobil_img', DEFAULT_PARKIR_MOBIL],
         ['pricelistImg', 'ssr_pl_img', DEFAULT_PL],
         ['qrisImg', 'ssr_qris_img', DEFAULT_QRIS]
-      ];
-      map.forEach(([id, key, fallback]) => {
+      ].forEach(([id, key, fallback]) => {
         const el = $(id);
         if (el) el.src = getImgSrc(key, fallback);
       });
@@ -895,11 +678,7 @@
       const lbl = $('themeLabel');
       if (lbl) lbl.textContent = safe === 'auto' ? `Auto · ${THEME_META[active]}` : THEME_META[active];
     }
-    function resetThemeAuto() {
-      removeStorage('ssr_theme_mode');
-      applyTheme('auto');
-      showToast('Tema dikembalikan ke Auto.');
-    }
+    function resetThemeAuto() { removeStorage('ssr_theme_mode'); applyTheme('auto'); showToast('Tema dikembalikan ke Auto.'); }
 
     let REGION_API_READY = false;
     const API_BASE = 'https://www.emsifa.com/api-wilayah-indonesia/api';
@@ -960,9 +739,7 @@
           await populateKec(preferredKec);
           return;
         }
-      } catch (_) {
-        REGION_API_READY = false;
-      }
+      } catch (_) { REGION_API_READY = false; }
       fillSelect(kotaSel, Object.keys(REGION_FALLBACK[provId] || {}).map(name => ({ id: name, name })), preferredKota);
       await populateKec(preferredKec);
     }
@@ -1049,11 +826,28 @@
 
     const formatRp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 
-    function syncDpChips(dpValue, isLunas, minDp) {
+    function formatDateID(isoDate) {
+      if (!isoDate) return '-';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function syncDpChips(dpValue, isLunas, minDp, forceLunas) {
       document.querySelectorAll('.dp-chip').forEach(btn => {
-        const chipVal = Number(btn.dataset.dp) || 0;
+        const raw = btn.dataset.dp;
+        if (raw === 'lunas') {
+          const active = Boolean(forceLunas) || isLunas;
+          btn.disabled = false;
+          btn.setAttribute('aria-disabled', 'false');
+          btn.className = active
+            ? 'dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white cursor-pointer'
+            : 'dp-chip px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 cursor-pointer';
+          return;
+        }
+        const chipVal = Number(raw) || 0;
         const disabled = Boolean(isLunas) || chipVal < minDp;
-        const isActive = !disabled && chipVal === Number(dpValue);
+        const isActive = !disabled && !forceLunas && chipVal === Number(dpValue);
         btn.disabled = disabled;
         btn.setAttribute('aria-disabled', disabled ? 'true' : 'false');
         btn.className = disabled
@@ -1064,7 +858,7 @@
       });
       const noticeEl = $('dpNotice');
       if (noticeEl) {
-        noticeEl.textContent = isLunas ? 'Wajib LUNAS (total < Rp50.000)' : 'Min. DP Rp50.000';
+        noticeEl.textContent = isLunas ? 'Bayar LUNAS (Sisa Rp0)' : 'Min. DP Rp50.000';
       }
     }
 
@@ -1121,16 +915,14 @@
 
       const addrOk = Boolean(p && k && d);
       [provEl, kotaEl, kecEl].forEach(el => markField(el, addrOk));
-      if (!addrOk) errors.push('Alamat (Provinsi, Kota/Kabupaten, Kecamatan) wajib lengkap.');
+      if (!addrOk) errors.push('Alamat (pemesan) wajib lengkap.');
 
       const dpNum = Number(dpEl?.value);
       const dpOk = isLunas
         ? dp === total
         : (Number.isFinite(dpNum) && dpNum >= minDp && dpNum <= total && dp >= minDp);
       markField(dpEl, dpOk);
-      if (!dpOk) {
-        errors.push(isLunas ? 'Total di bawah Rp50.000 wajib LUNAS.' : `Nominal DP minimal ${formatRp(minDp)}.`);
-      }
+      if (!dpOk) errors.push(isLunas ? 'Pembayaran wajib LUNAS.' : `Nominal DP minimal ${formatRp(minDp)}.`);
 
       return { isValid: errors.length === 0, errors, firstInvalidEl };
     }
@@ -1140,7 +932,6 @@
       const copyBtn = $('copyWaBtn');
       const box = $('bookingValidationBox');
       const list = $('bookingValidationList');
-
       const locked = !validation.isValid;
 
       if (sendBtn) {
@@ -1151,13 +942,11 @@
         sendBtn.classList.toggle('opacity-50', locked);
         sendBtn.classList.toggle('cursor-not-allowed', locked);
       }
-
       if (copyBtn) {
         copyBtn.setAttribute('aria-disabled', locked ? 'true' : 'false');
         copyBtn.classList.toggle('opacity-50', locked);
         copyBtn.classList.toggle('cursor-not-allowed', locked);
       }
-
       if (box && list) {
         if (locked && (bookingTouched || validation.errors.length > 0)) {
           list.innerHTML = validation.errors.map(err => `<li>${err}</li>`).join('');
@@ -1210,8 +999,9 @@
         if ($('addCam')?.checked) { total += 300000; extraLines.push('- Kamera Pro (Rp300.000)'); }
 
         const dpInputEl = $('dpInput');
-        const isLunas = total < 50000;
-        const minDp = isLunas ? total : 50000;
+        const forceLunas = Boolean(state.forceLunas);
+        const isLunas = total < 50000 || forceLunas;
+        const minDp = total < 50000 ? total : 50000;
         let dp = 0;
         let sisa = 0;
 
@@ -1222,9 +1012,10 @@
             dpInputEl.min = String(total);
             dpInputEl.max = String(total);
             dpInputEl.value = String(total);
-            dpInputEl.disabled = true;
-            dpInputEl.setAttribute('aria-disabled', 'true');
-            dpInputEl.classList.add('bg-slate-100', 'cursor-not-allowed');
+            dpInputEl.disabled = total < 50000;
+            dpInputEl.setAttribute('aria-disabled', total < 50000 ? 'true' : 'false');
+            dpInputEl.classList.toggle('bg-slate-100', total < 50000);
+            dpInputEl.classList.toggle('cursor-not-allowed', total < 50000);
           }
         } else {
           if (dpInputEl) {
@@ -1241,16 +1032,20 @@
           }
           sisa = Math.max(0, total - dp);
         }
-        syncDpChips(dp, isLunas, minDp);
+        syncDpChips(dp, isLunas, minDp, forceLunas);
 
         const { full: alamat } = getSelectedRegionText();
         const alamatPreview = $('alamatPreview');
         if (alamatPreview) alamatPreview.textContent = alamat || '-';
 
+        const tanggalFormatted = formatDateID($('tanggal')?.value || '');
+        const catatanVal = ($('catatan')?.value || '').trim();
+        const statusLabel = isLunas || sisa === 0 ? 'LUNAS' : 'DP';
+
         const lines = [
           '📋 *BOOKING SEWA SEPEDA RAWA PENING*',
           '',
-          `📅 Tanggal  : ${$('tanggal')?.value || '-'}`,
+          `📅 Tanggal  : ${tanggalFormatted}`,
           `🕘 Waktu    : ${jamMulai} – ${jamSelesai} WIB (${paketLabel} ${durasi} jam)`,
           `📦 Paket    : ${paketLabel}`,
           `👤 Nama     : ${($('nama')?.value || '').trim() || '-'}`,
@@ -1269,31 +1064,57 @@
           '',
           '💰 *Rincian Pembayaran*',
           `• Total  : ${formatRp(total)}`,
-          `• DP     : ${formatRp(dp)}${isLunas ? ' (Wajib LUNAS)' : ' (min. Rp50.000)'}`,
+          `• DP     : ${formatRp(dp)}${forceLunas ? ' (Bayar Lunas)' : (total < 50000 ? ' (Wajib LUNAS)' : ' (min. Rp50.000)')}`,
           `• Sisa   : ${formatRp(sisa)}`,
-          `• Status : ${isLunas || sisa === 0 ? 'LUNAS' : 'DP'}`
+          `• Status : ${statusLabel}`
         );
-
-        const catatanVal = ($('catatan')?.value || '').trim();
         if (catatanVal) {
           lines.push('', '📝 *Catatan Tambahan*', catatanVal);
         }
-
-        lines.push(
-          '',
-          '📎 *Bukti Transaksi*',
-          'Kirim foto bukti transfer/QRIS langsung di chat WA Admin.'
-        );
+        lines.push('', '📎 *Bukti Transaksi*', 'Kirim foto bukti transfer/QRIS langsung di chat WA Admin.');
 
         const msg = lines.join('\n');
         const waPreview = $('waPreview');
         if (waPreview) waPreview.textContent = msg;
         currentWaUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 
+        currentSheetPayload = {
+          tanggal: tanggalFormatted,
+          jam: jamMulai,
+          paket: paketLabel,
+          durasi,
+          nama: ($('nama')?.value || '').trim(),
+          waPemesan: ($('waPemesan')?.value || '').trim(),
+          alamat,
+          mtb: state.mtb,
+          lipat: state.lipat,
+          seat: state.seat,
+          tripod: state.tripod,
+          tambahan: extraLines.length ? extraLines.map(l => l.replace(/^- /, '')).join(', ') : '-',
+          catatan: catatanVal || '-',
+          total,
+          dp,
+          sisa
+        };
+
         const validation = validateBooking({ total, dp, minDp, isLunas });
         applySubmitLockState(validation);
       } catch (err) {
         console.error('updateBooking error:', err);
+      }
+    }
+
+    async function sendBookingToSheet(payload) {
+      if (!payload || !SHEET_WEBAPP_URL || SHEET_WEBAPP_URL.includes('TEMPEL_URL')) return;
+      try {
+        await fetch(SHEET_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error('Gagal kirim ke Sheet:', err);
       }
     }
 
@@ -1313,27 +1134,21 @@
       const trimmed = (rawUrl || '').trim();
       if (!trimmed) return '';
       const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (driveMatch && driveMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
-      }
-      return trimmed;
+      return (driveMatch && driveMatch[1]) ? `https://lh3.googleusercontent.com/d/${driveMatch[1]}` : trimmed;
     }
 
     function initNatureParticles() {
       const reedField = $('reedField');
       if (reedField && !reedField.childElementCount) {
-        const count = 28;
-        for (let i = 0; i < count; i += 1) {
+        for (let i = 0; i < 28; i += 1) {
           const blade = document.createElement('span');
           blade.className = 'reed-blade';
-          const h = 24 + ((i * 19) % 38);
-          blade.style.height = `${h}px`;
+          blade.style.height = `${24 + ((i * 19) % 38)}px`;
           blade.style.setProperty('--sway-dur', `${3.4 + (i % 5) * 0.65}s`);
           blade.style.setProperty('--sway-delay', `${-(i % 7) * 0.55}s`);
           reedField.appendChild(blade);
         }
       }
-
       const fireflyField = $('fireflyField');
       if (fireflyField && !fireflyField.childElementCount) {
         const spots = [
@@ -1361,50 +1176,20 @@
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
-          writeStorage(key, reader.result);
-          applyImages();
-          showToast('Gambar berhasil diperbarui.');
-        };
+        reader.onload = () => { writeStorage(key, reader.result); applyImages(); showToast('Gambar berhasil diperbarui.'); };
         reader.readAsDataURL(file);
       });
     }
 
     function openZoom(src, title) {
-      const img = $('zoomImg');
-      const ttl = $('zoomTitle');
-      const m = $('zoomModal');
+      const img = $('zoomImg'), ttl = $('zoomTitle'), m = $('zoomModal');
       if (!m || !img || !ttl) return;
-      img.src = src;
-      ttl.textContent = title || '';
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      img.src = src; ttl.textContent = title || ''; m.classList.remove('hidden'); m.classList.add('flex');
     }
-    function closeZoom() {
-      const m = $('zoomModal');
-      if (!m) return;
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function openAdmin() {
-      const m = $('adminModal');
-      if (!m) return;
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closeAdmin() {
-      const m = $('adminModal');
-      if (!m) return;
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function checkAdminHash() {
-      if (window.location.hash.toLowerCase() === '#admin') {
-        openAdmin();
-      }
-    }
+    function closeZoom() { const m = $('zoomModal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+    function openAdmin() { const m = $('adminModal'); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
+    function closeAdmin() { const m = $('adminModal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+    function checkAdminHash() { if (window.location.hash.toLowerCase() === '#admin') openAdmin(); }
 
     function blockIfInvalid(e) {
       bookingTouched = true;
@@ -1412,7 +1197,6 @@
       const sendBtn = $('sendWaBtn');
       const isLocked = sendBtn?.getAttribute('aria-disabled') === 'true';
       if (!isLocked) return false;
-
       if (e) e.preventDefault();
       const invalidEl = document.querySelector('.field-invalid');
       if (invalidEl && typeof invalidEl.scrollIntoView === 'function') {
@@ -1443,9 +1227,7 @@
         });
       });
 
-      document.querySelectorAll('.dur-btn').forEach(btn => {
-        btn.addEventListener('click', () => setDurationValue(btn.dataset.dur));
-      });
+      document.querySelectorAll('.dur-btn').forEach(btn => btn.addEventListener('click', () => setDurationValue(btn.dataset.dur)));
 
       $('durasiManual')?.addEventListener('input', e => {
         bookingTouched = true;
@@ -1456,7 +1238,6 @@
         syncDurationButtons(clamped);
         updateBooking();
       });
-
       $('durasiManual')?.addEventListener('change', e => { bookingTouched = true; setDurationValue(e.target.value); });
 
       $('paketSelect')?.addEventListener('change', () => {
@@ -1467,6 +1248,12 @@
       document.querySelectorAll('.dp-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           if (btn.disabled) return;
+          if (btn.dataset.dp === 'lunas') {
+            state.forceLunas = true;
+            updateBooking();
+            return;
+          }
+          state.forceLunas = false;
           const dpInputEl = $('dpInput');
           if (dpInputEl) {
             dpInputEl.value = String(Number(btn.dataset.dp) || 50000);
@@ -1476,8 +1263,9 @@
         });
       });
 
-      $('dpInput')?.addEventListener('input', () => { bookingTouched = true; updateBooking(); });
+      $('dpInput')?.addEventListener('input', () => { state.forceLunas = false; bookingTouched = true; updateBooking(); });
       $('dpInput')?.addEventListener('change', e => {
+        state.forceLunas = false;
         bookingTouched = true;
         const val = Number(e.target.value);
         if (!Number.isFinite(val)) e.target.value = '50000';
@@ -1495,6 +1283,7 @@
         if (blockIfInvalid(e)) return;
         const msg = $('waPreview')?.textContent || '';
         if (msg) copyTextFallback(msg);
+        sendBookingToSheet(currentSheetPayload);
         showToast('Pesan disalin. Kirim foto bukti transaksi di chat WA Admin.');
       });
 
@@ -1532,38 +1321,28 @@
       $('openAdminBtn')?.addEventListener('click', openAdmin);
       window.addEventListener('hashchange', checkAdminHash);
 
-      let brandClicks = 0;
-      let brandClickTimer = null;
+      let brandClicks = 0, brandClickTimer = null;
       $('brandLogoLink')?.addEventListener('click', () => {
         brandClicks += 1;
         clearTimeout(brandClickTimer);
         brandClickTimer = setTimeout(() => { brandClicks = 0; }, 1600);
-        if (brandClicks >= 5) {
-          brandClicks = 0;
-          openAdmin();
-          showToast('Admin Panel terbuka.');
-        }
+        if (brandClicks >= 5) { brandClicks = 0; openAdmin(); showToast('Admin Panel terbuka.'); }
       });
 
       document.addEventListener('keydown', e => {
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
-          e.preventDefault();
-          openAdmin();
-          showToast('Admin Panel terbuka.');
+          e.preventDefault(); openAdmin(); showToast('Admin Panel terbuka.');
         }
         if (e.key === 'Escape') { closeAdmin(); closeZoom(); }
       });
 
-      // Inisialisasi awal
       initNatureParticles();
       applyImages();
       applyTheme(readStorage('ssr_theme_mode', 'auto'));
       initRegions();
       updateBooking();
       checkAdminHash();
-      setInterval(() => {
-        if (readStorage('ssr_theme_mode', 'auto') === 'auto') applyTheme('auto');
-      }, 60000);
+      setInterval(() => { if (readStorage('ssr_theme_mode', 'auto') === 'auto') applyTheme('auto'); }, 60000);
     });
   </script>
 </body>
