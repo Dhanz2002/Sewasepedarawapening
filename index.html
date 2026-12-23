@@ -594,7 +594,7 @@
 
   <script>
     const WA_NUMBER = '628811331107';
-    const SHEET_WEBAPP_URL = 'TEMPEL_URL_WEB_APP_EXEC_ANDA_DI_SINI';
+    const SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzaOPeYnCAOZ0XmRSYp9f24mb1h6gUhm_S_PvY-6tuYjEvdvFMiLECWLBj32ftt6HtT/exec';
     const DEFAULT_BASECAMP = 'https://lh3.googleusercontent.com/d/1AX_gBcEGguHxoWe989_6Ebj53hzWTYRK';
     const DEFAULT_PARKIR_MOTOR = 'https://lh3.googleusercontent.com/d/1q9AhLtOyVbaG4YpGMOmlBwOK3HOkBokM';
     const DEFAULT_PARKIR_MOBIL = 'https://lh3.googleusercontent.com/d/1FFlbqP4ioLOYEOTbxol-wYIlldiJMjEl';
@@ -1284,7 +1284,7 @@
         const msg = $('waPreview')?.textContent || '';
         if (msg) copyTextFallback(msg);
         sendBookingToSheet(currentSheetPayload);
-        showToast('Pesan disalin. Kirim foto bukti transaksi di chat WA Admin.');
+        showToast('Pesan disalin & tercatat. Kirim foto bukti transaksi di chat WA Admin.');
       });
 
       $('copyWaBtn')?.addEventListener('click', e => {
